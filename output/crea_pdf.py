@@ -168,7 +168,7 @@ if __name__ == "__main__":
     else:
         lez = lezioni_del_corso(testo)
         if not lez:
-            raise SystemExit("wiki/corso-completo.md non ha ancora lezioni (sezioni "## Lezione N - titolo")")
+            raise SystemExit("wiki/corso-completo.md non ha ancora lezioni (sezioni «## Lezione N — titolo»)")
         numeri = [int(a) for a in args] or [max(lez)]
         mancanti = [n for n in numeri if n not in lez]
         if mancanti:

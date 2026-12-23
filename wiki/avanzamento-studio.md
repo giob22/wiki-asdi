@@ -1,7 +1,7 @@
 # Avanzamento studio — Architettura dei Sistemi Digitali
 
 Check-list del programma: una riga per pagina del wiki, nell'ordine delle lezioni.
-**Da fare** lo spunta Claude quando la pagina è completa; **studiato** e **consolidato** li spunti tu.
+**Da fare** indica con [x] le schede redatte. Per le lezioni 6–19 la revisione integrale resta aperta. **Studiato** e **consolidato** restano a cura di chi studia.
 
 | Lezione | Pagina | Da fare | Studiato | Consolidato |
 |---|---|:-:|:-:|:-:|
@@ -55,3 +55,88 @@ Check-list del programma: una riga per pagina del wiki, nell'ordine delle lezion
 | 5 | [[istruzioni-sequenziali]] | [x] | [ ] | [ ] |
 | 5 | [[assert-vhdl]] | [x] | [ ] | [ ] |
 | 5 | [[porta-xor]] | [x] | [ ] | [ ] |
+| 6 | [[introduzione-progetto-digitale-lezione]] | [x] | [ ] | [ ] |
+| 6 | [[metodologia-progetto-digitale]] | [x] | [ ] | [ ] |
+| 6 | [[asic-e-fpga]] | [x] | [ ] | [ ] |
+| 6 | [[livelli-astrazione-hdl]] | [x] | [ ] | [ ] |
+| 6 | [[programma-e-esame-asdi]] | [x] | [ ] | [ ] |
+| 7 | [[macchine-combinatorie-lezione]] | [x] | [ ] | [ ] |
+| 7 | [[progetto-reti-combinatorie]] | [x] | [ ] | [ ] |
+| 7 | [[multiplexer-4-1-composizione]] | [x] | [ ] | [ ] |
+| 7 | [[mux-vhdl-stili]] | [x] | [ ] | [ ] |
+| 7 | [[mux-strutturale-gerarchia]] | [x] | [ ] | [ ] |
+| 7 | [[testbench-mux]] | [x] | [ ] | [ ] |
+| 8 | [[macchine-sequenziali-lezione]] | [x] | [ ] | [ ] |
+| 8 | [[automi-e-stato]] | [x] | [ ] | [ ] |
+| 8 | [[modello-huffman]] | [x] | [ ] | [ ] |
+| 8 | [[fsm-vhdl-process]] | [x] | [ ] | [ ] |
+| 8 | [[codifica-stati-fsm]] | [x] | [ ] | [ ] |
+| 9 | [[progetto-contatori-lezione]] | [x] | [ ] | [ ] |
+| 9 | [[contatori-modulo-e-sintesi]] | [x] | [ ] | [ ] |
+| 9 | [[contatori-paralleli-e-ripple]] | [x] | [ ] | [ ] |
+| 9 | [[contatori-modulo-ridotto]] | [x] | [ ] | [ ] |
+| 9 | [[contatori-incremento-variabile]] | [x] | [ ] | [ ] |
+| 10 | [[macchine-aritmetiche-lezione]] | [x] | [ ] | [ ] |
+| 10 | [[progetto-unita-aritmetiche]] | [x] | [ ] | [ ] |
+| 10 | [[sommatori-mezzo-e-intero]] | [x] | [ ] | [ ] |
+| 10 | [[ripple-carry-e-sottrattore]] | [x] | [ ] | [ ] |
+| 10 | [[carry-look-ahead]] | [x] | [ ] | [ ] |
+| 10 | [[carry-select]] | [x] | [ ] | [ ] |
+| 10 | [[carry-save]] | [x] | [ ] | [ ] |
+| 10 | [[prodotti-parziali]] | [x] | [ ] | [ ] |
+| 10 | [[moltiplicatori-righe-diagonali]] | [x] | [ ] | [ ] |
+| 10 | [[moltiplicatore-mac]] | [x] | [ ] | [ ] |
+| 10 | [[moltiplicazione-per-colonne]] | [x] | [ ] | [ ] |
+| 10 | [[moltiplicatore-sequenziale-unsigned]] | [x] | [ ] | [ ] |
+| 10 | [[robertson-complemento-due]] | [x] | [ ] | [ ] |
+| 10 | [[booth-moltiplicatore]] | [x] | [ ] | [ ] |
+| 11 | [[macchine-aritmetiche-9cfu-lezione]] | [x] | [ ] | [ ] |
+| 11 | [[aritmetica-nove-cfu-richiami]] | [x] | [ ] | [ ] |
+| 11 | [[sommatore-bit-seriale]] | [x] | [ ] | [ ] |
+| 11 | [[moltiplicatori-nove-cfu-richiami]] | [x] | [ ] | [ ] |
+| 11 | [[contatori-paralleli-per-colonne]] | [x] | [ ] | [ ] |
+| 11 | [[moltiplicatori-signed-richiami]] | [x] | [ ] | [ ] |
+| 11 | [[divisione-binaria-manuale]] | [x] | [ ] | [ ] |
+| 11 | [[restoring-non-restoring]] | [x] | [ ] | [ ] |
+| 12 | [[protocolli-comunicazione-lezione]] | [x] | [ ] | [ ] |
+| 12 | [[modelli-protocolli]] | [x] | [ ] | [ ] |
+| 12 | [[protocolli-handshake]] | [x] | [ ] | [ ] |
+| 12 | [[handshake-temporizzazione]] | [x] | [ ] | [ ] |
+| 13 | [[interfaccia-seriale-lezione]] | [x] | [ ] | [ ] |
+| 13 | [[uart-frame]] | [x] | [ ] | [ ] |
+| 13 | [[uart-campionamento-errori]] | [x] | [ ] | [ ] |
+| 13 | [[rs232-e-ttl]] | [x] | [ ] | [ ] |
+| 13 | [[uart-architettura]] | [x] | [ ] | [ ] |
+| 13 | [[usart-sincrona]] | [x] | [ ] | [ ] |
+| 14 | [[controllo-cablato-microprogrammato-lezione]] | [x] | [ ] | [ ] |
+| 14 | [[controllo-cablato-datapath]] | [x] | [ ] | [ ] |
+| 14 | [[controllo-microprogrammato-mod]] | [x] | [ ] | [ ] |
+| 14 | [[cpu-controllo-isa]] | [x] | [ ] | [ ] |
+| 14 | [[cpu-microfasi-add]] | [x] | [ ] | [ ] |
+| 14 | [[control-store-e-bit-oring]] | [x] | [ ] | [ ] |
+| 15 | [[mic1-ijvm-lezione]] | [x] | [ ] | [ ] |
+| 15 | [[ijvm-memoria-stack]] | [x] | [ ] | [ ] |
+| 15 | [[ijvm-invoke-return]] | [x] | [ ] | [ ] |
+| 15 | [[mic1-datapath-alu]] | [x] | [ ] | [ ] |
+| 15 | [[mic1-control-word]] | [x] | [ ] | [ ] |
+| 15 | [[mic1-tempificazione-e-iadd]] | [x] | [ ] | [ ] |
+| 16 | [[reti-omega-lezione]] | [x] | [ ] | [ ] |
+| 16 | [[crossbar-e-reti-multistadio]] | [x] | [ ] | [ ] |
+| 16 | [[omega-perfect-shuffle]] | [x] | [ ] | [ ] |
+| 16 | [[omega-instradamento-conflitti]] | [x] | [ ] | [ ] |
+| 16 | [[store-forward-wormhole]] | [x] | [ ] | [ ] |
+| 17 | [[fpga-artix-7-lezione]] | [x] | [ ] | [ ] |
+| 17 | [[risorse-artix]] | [x] | [ ] | [ ] |
+| 17 | [[slice-lut]] | [x] | [ ] | [ ] |
+| 17 | [[memoria-fpga]] | [x] | [ ] | [ ] |
+| 17 | [[clock-configurazione]] | [x] | [ ] | [ ] |
+| 18 | [[vivado-flusso-lezione]] | [x] | [ ] | [ ] |
+| 18 | [[vivado-rtl]] | [x] | [ ] | [ ] |
+| 18 | [[vivado-sintesi]] | [x] | [ ] | [ ] |
+| 18 | [[vivado-implementazione]] | [x] | [ ] | [ ] |
+| 19 | [[vivado-timing-lezione]] | [x] | [ ] | [ ] |
+| 19 | [[domini-clock]] | [x] | [ ] | [ ] |
+| 19 | [[clock-xdc]] | [x] | [ ] | [ ] |
+| 19 | [[setup-hold]] | [x] | [ ] | [ ] |
+| 19 | [[report-timing]] | [x] | [ ] | [ ] |
+| 19 | [[timing-adder]] | [x] | [ ] | [ ] |

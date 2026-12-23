@@ -65,3 +65,59 @@ breve = "Come funziona il simulatore: tempo quantizzato contro simulazione ad ev
 [[lezioni]]
 n = 5
 breve = "Descrizione comportamentale: process, sensitivity list e WAIT, variabili contro segnali, assegnazione sequenziale, IF, CASE, LOOP e ASSERT."
+
+[[lezioni]]
+n = 6
+breve = "Obiettivi, tecnologie ASIC e FPGA, livelli di astrazione e flusso di progetto del corso."
+
+[[lezioni]]
+n = 7
+breve = "Formalizzazione, sintesi e minimizzazione, composizione modulare, multiplexer e testbench."
+
+[[lezioni]]
+n = 8
+breve = "Automi di Mealy e Moore, memoria di stato, codifica e descrizione VHDL a uno/due processi."
+
+[[lezioni]]
+n = 9
+breve = "Contatori sincroni, composizione a cascata, riduzione di modulo e incremento variabile."
+
+[[lezioni]]
+n = 10
+breve = "Sommatori RCA, CLA, carry-select e carry-save; moltiplicatori paralleli e sequenziali, Robertson e Booth."
+
+[[lezioni]]
+n = 11
+breve = "Variante del programma 9 CFU: sommatori seriali, contatori paralleli e divisione restoring/non-restoring; gli argomenti comuni sono già sviluppati nella lezione precedente."
+
+[[lezioni]]
+n = 12
+breve = "Protocolli sincroni, asincroni e semisincroni, handshaking e tempificazione degli eventi."
+
+[[lezioni]]
+n = 13
+breve = "Frame asincrono, oversampling, errori e interrupt, RS232, controllori UART e USART."
+
+[[lezioni]]
+n = 14
+breve = "Unità di controllo, esempio A mod B, microfasi CPU, control store e codifica della control word."
+
+[[lezioni]]
+n = 15
+breve = "ISA stack-based, metodo e memoria, datapath MIC-1, microistruzioni, salto e microcodice IADD."
+
+[[lezioni]]
+n = 16
+breve = "Crossbar, reti multistadio, perfect shuffle, instradamento, conflitti, store-and-forward e wormhole."
+
+[[lezioni]]
+n = 17
+breve = "Dalla funzione booleana alla risorsa fisica, tra LUT, memorie, reti di clock e configurazione."
+
+[[lezioni]]
+n = 18
+breve = "Come leggere gli schemi RTL e tecnologico e seguire sintesi, placement e routing."
+
+[[lezioni]]
+n = 19
+breve = "Dal periodo di clock al margine di setup e hold, fino alla misura del ritardo di un addizionatore."
