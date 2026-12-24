@@ -28,7 +28,7 @@ $$
 
 La semplificazione in mappa di Karnaugh accoppia il mintermine 111 rispettivamente a 110, 101 e 011: il bit che varia si elimina. I tre prodotti si calcolano in parallelo e una OR li combina. Per 001 nessun prodotto vale 1; per 101 vale il prodotto $ac$.
 
-![[asdi-l7-2-macchine-p4.jpg]]
+![[asdi-l7-2-macchine-p4-fig1.png]]
 
 ## Perché importa
 

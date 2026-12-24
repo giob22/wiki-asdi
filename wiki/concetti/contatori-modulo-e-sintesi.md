@@ -25,9 +25,16 @@ $$
 
 Esempio: da 0111, Q0, Q1 e Q2 commutano da 1 a 0 e Q3 da 0 a 1; stato 1000. Da 1111 tutti commutano e si torna a 0000.
 
-![[asdi-l9-4-progetto-p4.jpg]]
+Per passare dalla tabella degli stati agli ingressi JK, confronta ciascun bit presente con il corrispondente bit futuro. X indica che quel comando è indifferente.
 
-![[asdi-l9-4-progetto-p5.jpg]]
+| Transizione | J | K |
+|---|---|---|
+| 0 → 0 | 0 | X |
+| 0 → 1 | 1 | X |
+| 1 → 0 | X | 1 |
+| 1 → 1 | X | 0 |
+
+![[asdi-l9-4-progetto-p5-fig1.png]]
 
 ## Perché importa
 

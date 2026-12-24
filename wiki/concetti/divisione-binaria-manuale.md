@@ -34,19 +34,13 @@ Alternativa: traslare il resto parziale verso sinistra e confrontare con V fisso
 
 La prima prova fallisce e il valore 8 va mantenuto. Le tre successive riescono. Il quoziente letto dall'alto è 0111.
 
-![[asdi-l11-5-macchine-p95.jpg]]
-
-![[asdi-l11-5-macchine-p99.jpg]]
+**Divisione manuale di p. 95.** In 111011 diviso 101, il prefisso 111 contiene 101 una volta. Rimane 010. Abbassando 0 si ottiene 100, minore di 101, quindi la seconda cifra è 0. Abbassando 1 si ottiene 1001, da cui si sottrae 101 lasciando 100. Con l’ultimo 1 si ripete la stessa sottrazione. Il quoziente è 1011 e il resto 100. In decimale, 59 = 11 × 5 + 4.
 
 ### Allineamento del divisore e bit abbassato · [[5-Macchine aritmetiche_9CFU.pdf#page=96|p. 96]]–[[5-Macchine aritmetiche_9CFU.pdf#page=100|100]]
 
 Per 123 e 10 le lunghezze effettive sono 7 e 4. Si parte quindi con tre posizioni di scarto. Nella formula della procedura manuale il divisore che viene dimezzato è quello **già allineato**. Il valore iniziale è 10 × 8 = 80, poi 40, 20 e 10.
 
 Con il divisore fisso la coppia A.Q scorre invece a sinistra. Se A è il solo resto intero e b il bit che entra da Q, il valore da provare è 2A + b. La scrittura compatta 2R della figura rappresenta lo spostamento del dividendo parziale con i bit ancora da consumare. Omettere b usando il solo registro A cambierebbe il risultato degli ultimi due passi di 67 diviso 9.
-
-![[asdi-l11-5-macchine-p96.jpg]]
-
-![[asdi-l11-5-macchine-p100.jpg]]
 
 ## Perché importa
 

@@ -16,7 +16,7 @@ Confrontare risorse, latenza e scalabilità.
 Per far comunicare molte CPU e memorie si desidera latenza limitata al crescere dei nodi, scalabilità e modularità. Un bus condiviso è semplice ma conteso. Una crossbar N×M dispone uno switch per ciascuna coppia input/output: non bloccante per destinazioni diverse ma i conflitti sulla stessa destinazione vanno arbitrati. Costo indicativo NM switch; un guasto nello switch dedicato interrompe quella coppia.
 Dal punto di vista funzionale, mux e demux indirizzano un ingresso verso un'uscita in uno stadio. Per connessioni simultanee serve duplicazione o crossbar. Multistadio: molti switch 2×2 economici collegati in stadi successivi; occorre scegliere topologia e algoritmo di instradamento.
 
-![[asdi-l16-8-reti-p4.jpg]]
+![[asdi-l16-8-reti-p4-fig1.png]]
 
 ## Perché importa
 

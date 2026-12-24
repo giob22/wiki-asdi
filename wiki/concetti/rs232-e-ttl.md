@@ -16,9 +16,11 @@ Distinguere il controller UART dalla specifica elettrica e dal cablaggio.
 TTL: livelli logici vicino a 0 e Vcc (esempi 3,3–5 V). RS232: livello 0 positivo +3…+15 V, livello 1 negativo −3…−15 V, con migliore tolleranza al rumore. Non collegare direttamente livelli incompatibili. UART definisce framing, caratteri e ordine dei bit, RS232 anche livelli, pin e connettori fisici DE-9/DB-25.
 DTE e DCE si collegano secondo lo standard; DTR/DSR stabiliscono la disponibilità/collegamento, RTS/CTS gestiscono flusso, DCD segnala portante e RI chiamata in arrivo. Un null modem consente comunicazione fra due DTE: nel caso minimo si incrociano TX/RX e si condivide GND.
 
-![[asdi-l13-7-interfaccia-p11.jpg]]
+![[asdi-l13-7-interfaccia-p11-fig1.png]]
 
-![[asdi-l13-7-interfaccia-p12.jpg]]
+![[asdi-l13-7-interfaccia-p11-fig2.png]]
+
+![[asdi-l13-7-interfaccia-p12-fig1.png|525]]
 
 ### Leggere il connettore dal lato DTE · [[7-Interfaccia seriale.pdf#page=11|p. 11]]–[[7-Interfaccia seriale.pdf#page=12|12]]
 

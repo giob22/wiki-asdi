@@ -22,7 +22,7 @@ Un automa è la quintupla $(Q,I,U,t,w)$: Q stati, I ingressi, U uscite. $t:Q\tim
 
 Il grafo usa nodi per stati e archi per transizioni: nell'esempio Mealy si annota ingresso/uscita sull'arco, nel Moore l'uscita nel nodo.
 
-![[asdi-l8-3-macchine-p4.jpg]]
+![[asdi-l8-3-macchine-p4-fig1.png]]
 
 ## Perché importa
 

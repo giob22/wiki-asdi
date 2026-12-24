@@ -21,6 +21,17 @@ Il listato VHDL della slide sceglie in op il cammino condizionato da Cout; il ca
 Il registro di stato controlla start sul fronte. Se è alto forza in1, altrimenti carica next_state. La rete combinatoria pone inizialmente a zero le abilitazioni e i selettori. in1 seleziona e carica A, in2 seleziona e carica B. Il processo combinatorio assegna valori predefiniti prima del case. Ogni stato sovrascrive solo i comandi necessari.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use work.all;
+entity controller is
+  port(clk, start, Cout : in std_logic;
+       selA, enA, selB, enB : out std_logic);
+end controller;
+architecture two_process of controller is
+  type state is (idle, in1, in2, op);
+  signal current_state, next_state : state;
+begin
 Comb: PROCESS (current_state, Cout) IS
 BEGIN
   selA <= '0'; enA <= '0';
@@ -55,7 +66,7 @@ END PROCESS;
 
 Con Cout alto la sottrazione è consentita, il nuovo valore entra in A e si ripete la prova. Con Cout basso si abilita B e si torna in attesa. Se start restasse alto a ogni fronte, il registro continuerebbe a caricare in1.
 
-![[asdi-l14-7-controllo-p4.jpg]]
+![[asdi-l14-7-controllo-p4-fig1.png|525]]
 
 Il processo che conserva lo stato usa start con priorità sul percorso ordinario.
 
@@ -68,9 +79,8 @@ BEGIN
     END IF;
   END IF;
 END PROCESS reg_state;
+end two_process;
 ```
-
-![[asdi-l14-7-controllo-p5.jpg]]
 
 ### Il caso di uguaglianza nel calcolo del resto · [[7-Controllo cablato e microprogrammato.pdf#page=3|p. 3]]–[[7-Controllo cablato e microprogrammato.pdf#page=5|5]]
 
@@ -78,7 +88,7 @@ Per il sottrattore a otto bit il secondo operando viene invertito e si aggiunge 
 
 > ⚠️ Contraddizione: il diagramma indica A−B > 0. Il test su Cout del listato comprende anche l'uguaglianza. Fermarsi prima di memorizzare lo zero restituirebbe B per un multiplo esatto. La fase finale indicata come end nel diagramma corrisponde al ritorno in idle del codice.
 
-![[asdi-l14-7-controllo-p3.jpg]]
+![[asdi-l14-7-controllo-p3-fig1.png]]
 
 ## Perché importa
 

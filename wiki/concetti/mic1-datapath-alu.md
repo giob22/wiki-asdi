@@ -18,9 +18,13 @@ Al MIC-1 appartengono ALU e registri a 32 bit. Il bus B seleziona un registro so
 Registri: CPP,LV,SP per memoria; PC istruzioni; MAR indirizzo dati, MDR word; TOS cima stack, OPC temporaneo, MBR byte istruzione. MAR non scrive su B, MBR non viene caricato da C.
 Due porte memoria: word-port MAR/MDR a 32 bit e byte-port PC/MBR a 8 bit. MAR viene tradotto in byte address spostando due posizioni (4 byte/word); MBR può essere esteso con o senza segno su B.
 
-![[asdi-l15-8-il-p12.jpg]]
+![[asdi-l15-8-il-p12-fig1.png]]
 
-![[asdi-l15-8-il-p14.jpg]]
+![[asdi-l15-8-il-p12-fig2.png]]
+
+![[asdi-l15-8-il-p14-fig1.png]]
+
+![[asdi-l15-8-il-p14-fig2.png]]
 
 ### Come leggere la tabella dei sei comandi ALU · [[8-Il livello microarchitetturale - MIC1.pdf#page=11|p. 11]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=14|14]]
 

@@ -15,11 +15,21 @@ Costruire ROM, sequenza microPC e salto condizionato.
 
 La ROM contiene quattro parole corrispondenti alle fasi della FSM: campi enA, selA, enB, selB, PC_next e JCout. Il microPC indirizza la parola corrente, che fornisce controllo e prossimo indirizzo. A op il microprogramma nominale ritorna a op: JCout segnala che la logica esterna deve decidere in base a Cout. Se Cout=1 si carica A e si ripete; se Cout=0 non si sovrascrive A, si predispone B=0 e si torna a idle (indirizzo 00). Start controlla la partenza; opportuni segnali di enable vengono modificati dalla logica combinatoria. La separazione ROM/logica esterna consente di cambiare sequenza senza riprogettare tutta la rete.
 
-![[asdi-l14-7-controllo-p6.jpg]]
+![[asdi-l14-7-controllo-p6-fig1.png]]
 
 **Costruzione della ROM.** I quattro indirizzi si ottengono dai due bit del PC. Ogni parola raggruppa due bit di indirizzo e cinque bit di controllo.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.std_logic_arith.all;
+use work.all;
+entity MicroROM is
+  port(PC : in unsigned(1 downto 0);
+       PC_next : out unsigned(1 downto 0);
+       JCout, enA, selA, enB, selB : out std_logic);
+end MicroROM;
+architecture synth of MicroROM is
 TYPE Controllo_type IS RECORD
   PC_next : unsigned(1 downto 0);
   JCout : std_logic;
@@ -30,7 +40,7 @@ TYPE Controllo_type IS RECORD
 END RECORD;
 ```
 
-Le costanti della figura specificano i campi nell'ordine del record.
+Le costanti della microROM specificano i campi nell'ordine del record.
 
 ```vhdl
 CONSTANT idle : Controllo_type := (
@@ -62,11 +72,32 @@ CONSTANT ROM : ROM_type := (
 SIGNAL Controllo : Controllo_type;
 BEGIN
   Controllo <= ROM(conv_integer(PC));
+  PC_next <= Controllo.PC_next;
+  JCout <= Controllo.JCout;
+  enA <= Controllo.enA;
+  selA <= Controllo.selA;
+  enB <= Controllo.enB;
+  selB <= Controllo.selB;
+end synth;
 ```
 
 Nell'architettura del controllore le uscite selA e selB attraversano direttamente il port map. Le abilitazioni della ROM vengono prima raccolte in enA_tmp ed enB_tmp.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.std_logic_arith.all;
+use work.all;
+entity controller is
+  port(clk, start, Cout : in std_logic;
+       selA, enA, selB, enB : out std_logic);
+end controller;
+architecture microrom of controller is
+  component MicroROM
+  port(PC : in unsigned(1 downto 0);
+       PC_next : out unsigned(1 downto 0);
+       JCout, enA, selA, enB, selB : out std_logic);
+  end component;
 SIGNAL PC_next, PC : unsigned(1 downto 0);
 SIGNAL enA_tmp, enB_tmp, JCout : std_logic;
 BEGIN
@@ -99,15 +130,12 @@ END PROCESS reg_PC;
 
 enA <= enA_tmp WHEN JCout='0' ELSE Cout;
 enB <= enB_tmp WHEN JCout='0' ELSE not(Cout);
+end microrom;
 ```
 
-> ⚠️ Contraddizione: nel ramo ELSIF dell'immagine manca il punto e virgola dopo PC_next. Per compilare, l'assegnazione va terminata prima di ELSE.
+> ⚠️ Contraddizione: nel ramo ELSIF della slide manca il punto e virgola dopo PC_next. Per compilare, l'assegnazione va terminata prima di ELSE.
 
 In op con Cout alto nessuna assegnazione cambia PC, che resta a 11. Le due assegnazioni concorrenti abilitano solo A. Quando Cout scende, si abilita invece B e al fronte si torna a 00. Il circuito risolve così il ciclo che la sola ROM ripeterebbe indefinitamente.
-
-![[asdi-l14-7-controllo-p7.jpg]]
-
-![[asdi-l14-7-controllo-p8.jpg]]
 
 ## Perché importa
 

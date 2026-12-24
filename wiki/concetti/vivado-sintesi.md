@@ -17,7 +17,7 @@ La sintesi riceve RTL e file **XDC**. I vincoli fisici assegnano pin, posizioni 
 
 Il risultato è una **netlist**. Nel technology schematic cerca le LUT, la logica di riporto e gli IOB che realizzano le operazioni viste nello schema RTL. I report stimano area (percentuale di risorse utilizzate), ritardo e potenza. I collegamenti fisici devono ancora essere definiti.
 
-![[asdi-l18-vivado-p5.jpg]]
+![[asdi-l18-vivado-p5-fig1.png]]
 
 ## Perché importa
 

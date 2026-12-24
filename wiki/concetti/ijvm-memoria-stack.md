@@ -18,7 +18,28 @@ Memoria: constant pool con base CPP, non sovrascritta; local variable frame (LV 
 
 Esempio a1=a2+a3: ILOAD a2, ILOAD a3 mettono due operandi sullo stack, IADD li rimuove e deposita la somma, ISTORE a1 estrae il risultato nella variabile. BIPUSH carica immediato, LDC_W da pool; operazioni IADD/ISUB/IAND/IOR; GOTO e salti condizionati IFEQ/IFLT/IF_ICMPEQ; SWAP/DUP/POP; INVOKEVIRTUAL/IRETURN. Nessuna I/O nel set illustrato.
 
-![[asdi-l15-8-il-p6.jpg]]
+| Opcode esadecimale | Istruzione e operandi | Effetto |
+|---|---|---|
+| 10 | BIPUSH byte | Inserisce il byte in pila |
+| 59 | DUP | Duplica la cima |
+| A7 | GOTO offset | Salta senza condizione |
+| 60 | IADD | Sostituisce due parole con la somma |
+| 7E | IAND | Calcola AND delle due parole |
+| 99 | IFEQ offset | Estrae e salta se zero |
+| 9B | IFLT offset | Estrae e salta se negativo |
+| 9F | IF_ICMPEQ offset | Estrae due parole e salta se uguali |
+| 84 | IINC varnum const | Aggiunge una costante alla variabile locale |
+| 15 | ILOAD varnum | Inserisce la variabile locale in pila |
+| B6 | INVOKEVIRTUAL disp | Invoca un metodo |
+| 80 | IOR | Calcola OR delle due parole |
+| AC | IRETURN | Ritorna con un intero |
+| 36 | ISTORE varnum | Estrae e salva nella variabile locale |
+| 64 | ISUB | Sottrae la cima dalla parola sottostante |
+| 13 | LDC_W index | Inserisce una costante del pool |
+| 00 | NOP | Nessuna operazione |
+| 57 | POP | Elimina la cima |
+| 5F | SWAP | Scambia le due parole superiori |
+| C4 | WIDE | Estende l’indice successivo a 16 bit |
 
 ### La pila durante a1 = a2 + a3 · [[8-Il livello microarchitetturale - MIC1.pdf#page=3|p. 3]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=6|6]]
 
@@ -38,7 +59,7 @@ La tabella ISA include anche NOP (0x00), IINC (0x84), che incrementa una variabi
 
 > ⚠️ Contraddizione: il testo introduttivo indica al più un operando esplicito. La stessa tabella riporta IINC con due campi, varnum e const. Vanno distinti i campi dell'istruzione dagli operandi impliciti prelevati dalla pila.
 
-![[asdi-l15-8-il-p5.jpg]]
+![[asdi-l15-8-il-p5-fig1.png]]
 
 ## Perché importa
 

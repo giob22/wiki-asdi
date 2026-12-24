@@ -20,7 +20,7 @@ Confrontare realizzazione dedicata e riconfigurabile.
 - Entrambi si progettano attraverso HDL (tipicamente Verilog e VHDL). La slide osserva che Verilog/SystemVerilog è più usato per ASIC, VHDL più diffuso negli FPGA e in Europa.
 - La decisione progettuale è legata all'uso: una rete di porte ottima in ASIC non è necessariamente ottima nel mapping per FPGA.
 
-![[asdi-l6-1-introduzione-p4.jpg]]
+![[asdi-l6-1-introduzione-p4-fig1.png]]
 
 ## Perché importa
 

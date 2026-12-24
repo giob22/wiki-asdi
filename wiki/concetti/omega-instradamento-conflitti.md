@@ -20,13 +20,13 @@ Ad ogni stadio si legge il bit successivo della destinazione da MSB a LSB: 0 usc
 
 **Configurazione per 3 → 1.** Scrivi sorgente 011 e destinazione 001 una sotto l'altra. In ogni stadio il mux seleziona il ramo d'ingresso dal bit di sorgente e il demux il ramo d'uscita dal bit di destinazione. Da sinistra le coppie sono (0,0), (1,0), (1,1). Nello switch centrale evidenziato si entra quindi dal ramo inferiore e si esce dal superiore. L'ultimo stadio porta all'uscita 1.
 
-![[asdi-l16-8-reti-p9.jpg]]
+![[asdi-l16-8-reti-p9-fig1.png]]
 
-![[asdi-l16-8-reti-p11.jpg]]
+![[asdi-l16-8-reti-p11-fig1.png]]
 
-![[asdi-l16-8-reti-p12.jpg]]
+![[asdi-l16-8-reti-p12-fig1.png]]
 
-![[asdi-l16-8-reti-p13.jpg]]
+![[asdi-l16-8-reti-p13-fig1.png]]
 
 ## Perché importa
 

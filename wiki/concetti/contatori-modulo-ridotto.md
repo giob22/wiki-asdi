@@ -17,7 +17,7 @@ Per ottenere mod-N da mod-M con M potenza di due maggiore di N si usa reset o lo
 
 Esempio mod-6 con mod-8 e reset sincrono: 0→1→2→3→4→5→0. Decodificare 5=101, asserire reset durante tale stato e al prossimo fronte riportare il conteggio a 0. Se decodificassimo 6=110 con reset sincrono, 6 sarebbe erroneamente uno stato osservabile per un intero ciclo. Nel caso asincrono il rilevamento di 6 provoca invece reset immediato (con ritardi reali).
 
-![[asdi-l9-4-progetto-p11.jpg]]
+![[asdi-l9-4-progetto-p11-fig1.png]]
 
 ## Perché importa
 

@@ -19,11 +19,11 @@ Ogni direzione possiede shift register (PISO per trasmissione, SIPO per ricezion
 
 **Segui il ricevitore nel diagramma.** Idle azzera i contatori finché RXD rimane alto. Alla discesa entra in EightDelay. Con un clock a 16 volte il baud, otto impulsi portano al centro dello start. WaitFor0 e WaitFor1 attendono insieme altri 8 + 8 impulsi. Il primo dato si legge quindi dopo 24 impulsi dall'inizio dello start. GetData comanda rShift e incrementa dataCtr. La sequenza si ripete ogni 16 impulsi. Nella configurazione della figura il conteggio 1010 in binario vale dieci, cioè otto dati, una parità e uno stop. CheckStop abilita il controllo degli errori. Il conteggio dipende dal formato del frame.
 
-![[asdi-l13-7-interfaccia-p13.jpg]]
+![[asdi-l13-7-interfaccia-p13-fig1.png]]
 
-![[asdi-l13-7-interfaccia-p14.jpg]]
+![[asdi-l13-7-interfaccia-p14-fig1.png|525]]
 
-![[asdi-l13-7-interfaccia-p15.jpg]]
+![[asdi-l13-7-interfaccia-p15-fig1.png|525]]
 
 ### Perché il trasmettitore conta dodici intervalli e il ricevitore dieci · [[7-Interfaccia seriale.pdf#page=13|p. 13]]–[[7-Interfaccia seriale.pdf#page=15|15]]
 

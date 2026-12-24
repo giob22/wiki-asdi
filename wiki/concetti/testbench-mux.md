@@ -17,9 +17,26 @@ Il testbench è una design unit senza porte esterne, che istanzia il blocco da v
 
 Per verificare entrambe le selezioni, fissate a0 e a1 differenti si cambia s da 0 a 1 e si osserva il passaggio dell'uscita da a0 ad a1. Invertendo a0/a1 si controlla anche che nessuna porta sia collegata in modo fisso. La simulazione deve essere letta dopo la stabilizzazione dei segnali.
 
-Il testbench lega esplicitamente il DUT a work.mux_2_1(dataflow). Il vettore input ha indici da 0 a 1, dunque il carattere a sinistra alimenta a0. Ecco il processo degli stimoli, senza i commenti.
+Il testbench lega esplicitamente il DUT a work.mux_2_1(dataflow). Il vettore input ha indici da 0 a 1, dunque il carattere a sinistra alimenta a0. La dichiarazione del componente resta inutilizzata perché utt istanzia direttamente l’entità con la sua architettura.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use work.all;
+entity mux_2_1_tb is
+end mux_2_1_tb;
+architecture mux_2_1 of mux_2_1_tb is
+  component mux_2_1
+    port(a0, a1, s : in STD_LOGIC;
+         y : out STD_LOGIC);
+  end component;
+  signal input : STD_LOGIC_VECTOR(0 to 1) := (others => 'U');
+  signal control : STD_LOGIC := 'U';
+  signal output : STD_LOGIC := 'U';
+begin
+  utt: entity work.mux_2_1(dataflow)
+    port map(a0 => input(0), a1 => input(1),
+             s => control, y => output);
 stim_proc : process
 begin
   wait for 10 ns;
@@ -37,6 +54,7 @@ begin
   severity failure;
   wait;
 end process;
+end;
 ```
 
 | Istante | input | control | output dopo la stabilizzazione |
@@ -49,9 +67,7 @@ end process;
 
 > ⚠️ Contraddizione: a 35 ns il commento indica correttamente a0 = 1 ma l'assert controlla 0. L'assegnazione a control programma un aggiornamento. Prima del wait finale l'assert vede ancora la vecchia uscita 0. La forma d'onda mostra il successivo passaggio a 1 nello stesso istante fisico, dopo i delta cycle.
 
-![[asdi-l7-2-macchine-p17.jpg]]
-
-![[asdi-l7-2-macchine-p18.jpg]]
+![[asdi-l7-2-macchine-p18-fig1.png]]
 
 ## Perché importa
 

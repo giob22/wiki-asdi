@@ -21,12 +21,6 @@ I primi n−1 bit usano ADD quando valgono 1; l'ultimo usa SUB quando il bit di 
 
 Esempio delle slide X=-5 (1011), Y=3 (0011): contributi +3,+6,0,-24, somma -15 (11110001 a 8 bit). X=5, Y=-3: contributi -3,0,-12,0, totale -15. Il datapath di Robertson usa registri A,M,Q, latch F, mux, sommatore/sottrattore, contatore e controllo. Sequenza: azzerare A, COUNT,F; caricare M,Q; eseguire ADD, aggiornare F, shift, incrementare per n−1 iterazioni; SUB finale, shift e uscita A.Q. Occorre distinguere il segno da un carry unsigned.
 
-![[asdi-l10-5-macchine-p76.jpg]]
-
-![[asdi-l10-5-macchine-p77.jpg]]
-
-![[asdi-l10-5-macchine-p79.jpg]]
-
 ### Due prodotti con lo stesso risultato e segno in posizioni diverse · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=76|p. 76]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=79|79]]
 
 In ogni riga la coppia A.Q è letta **dopo** lo shift. M resta fisso. L'ultimo bit del moltiplicatore ha peso negativo, quindi all'ultimo passo si sottrae il prodotto del bit per M.

@@ -21,8 +21,6 @@ Per X = 0101 i bit dal meno significativo sono 1, 0, 1, 0. Il quarto è il segno
 
 > ⚠️ Contraddizione: nell'esempio 9 CFU la riga rossa prima di SUB indica 1101. La riga di risultato e la regola di selezione sono invece coerenti con 0000, come nell'esempio corrispondente della versione 6 CFU. Il prodotto è −15 in entrambe le versioni.
 
-![[asdi-l11-5-macchine-p85.jpg]]
-
 ## Perché importa
 
 Variante del programma 9 CFU: sommatori seriali, contatori paralleli e divisione restoring/non-restoring; gli argomenti comuni sono già sviluppati nella lezione precedente.

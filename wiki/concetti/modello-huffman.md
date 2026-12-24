@@ -20,7 +20,7 @@ Il modello di Huffman separa blocco combinatorio (funzioni t,w) e memoria che re
 - Strutturale: porte e flip-flop istanziati; numero di componenti crescente.
 - Comportamentale: diagramma FSM in process. Con due processi, il primo calcola prossimo stato e uscita, il secondo cattura prossimo stato al clock; si può separare l'uscita in un terzo processo. Alternativa: un solo process sequenziale.
 
-![[asdi-l8-3-macchine-p6.jpg]]
+![[asdi-l8-3-macchine-p6-fig1.png]]
 
 ## Perché importa
 

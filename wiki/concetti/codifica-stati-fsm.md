@@ -25,7 +25,29 @@ Per agevolare il riconoscimento di una FSM da parte dei tool Xilinx: stato inizi
 
 Per esempio otto stati richiedono 8 bit in one-hot oppure 3 in codifica binaria compatta ($2^3=8$). L'attributo fsm_encoding of my_state può specificare, tra gli altri, SEQUENTIAL, GRAY, JOHNSON, ONE_HOT o AUTO.
 
-![[asdi-l8-3-macchine-p14.jpg]]
+Nel primo esempio il reset viene campionato al fronte. Nel secondo, una variazione di rst risveglia il processo anche fra due fronti. I commenti indicano i rami lasciati in sospeso a p. 14.
+
+```vhdl
+SYNC_PROC : process (clk)
+begin
+  if rising_edge(clk) then
+    if (reset = '1') then
+      state <= S0;
+    else
+      state <= next_state;
+    end if;
+  end if;
+end process;
+
+process (clk, rst)
+begin
+  if (rst='1') then
+    -- ...
+  elsif (clk'event and clk='1') then
+    -- ...
+  end if;
+end process;
+```
 
 ## Perché importa
 

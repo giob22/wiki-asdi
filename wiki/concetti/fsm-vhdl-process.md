@@ -66,6 +66,15 @@ S0 attende il primo 1. S1 lo ricorda anche se ne riceve un altro. Uno 0 porta da
 **Variante a due processi.** Il primo processo reagisce a stato e ingresso. Le stesse scelte del caso precedente ora producono stato_prossimo. Il secondo processo è il solo a scrivere stato_corrente.
 
 ```vhdl
+entity automa is
+  port(i, CLK : in std_logic;
+       Y : out std_logic);
+end automa;
+architecture Behavioral of automa is
+  type stato is (S0, S1, S2);
+  signal stato_corrente : stato := S0;
+  signal stato_prossimo : stato;
+begin
 f_stato_uscita: process(stato_corrente,i)
 begin
   case stato_corrente is
@@ -109,14 +118,6 @@ end Behavioral;
 ```
 
 Nel passaggio S2 con i alto il primo processo porta Y a uno mentre predispone S0. Al fronte, mem acquisisce S0. Il cambiamento di stato riattiva il primo processo e Y torna a zero. Nella variante a un processo Y viene invece scritta al fronte e mantenuta fino al successivo.
-
-![[asdi-l8-3-macchine-p10.jpg]]
-
-![[asdi-l8-3-macchine-p11.jpg]]
-
-![[asdi-l8-3-macchine-p12.jpg]]
-
-![[asdi-l8-3-macchine-p13.jpg]]
 
 ## Perché importa
 

@@ -17,9 +17,9 @@ La somma per colonne conta quanti bit di un dato peso sono 1. Un contatore paral
 
 Rappresentazione a pallini: la matrice iniziale M0 contiene i prodotti delle AND. Ogni compressore somma un gruppo di bit dello stesso peso e produce bit in colonne successive; gli output costituiscono M1, poi M2 e così via finché rimangono due righe. Un solo addizionatore finale produce P. Con veloce addizionatore, il ritardo cresce logaritmicamente nel modello di confronto illustrato, anziché propagare sequenzialmente tutti i riporti.
 
-![[asdi-l10-5-macchine-p62.jpg]]
+![[asdi-l10-5-macchine-p62-fig1.png]]
 
-![[asdi-l10-5-macchine-p65.jpg]]
+![[asdi-l10-5-macchine-p65-fig1.png]]
 
 ## Perché importa
 

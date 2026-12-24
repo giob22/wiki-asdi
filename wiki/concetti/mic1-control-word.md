@@ -22,11 +22,11 @@ MPC_{\mathrm{msb}}=Addr_{\mathrm{msb}}\lor(Z\land JAMZ)\lor(N\land JAMN).
 $$
 Qui le operazioni sono booleane. Consente salto condizionato verso il corrispondente indirizzo nell'altra metà della control store. Il diagramma completo connette MIR, decodifica, ALU e logica dei salti.
 
-![[asdi-l15-8-il-p16.jpg]]
+![[asdi-l15-8-il-p16-fig1.png]]
 
-![[asdi-l15-8-il-p17.jpg]]
+![[asdi-l15-8-il-p16-fig2.png]]
 
-![[asdi-l15-8-il-p18.jpg]]
+![[asdi-l15-8-il-p18-fig1.png]]
 
 ### Decodifica della parola e scelta della prossima microroutine · [[8-Il livello microarchitetturale - MIC1.pdf#page=15|p. 15]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=18|18]]
 

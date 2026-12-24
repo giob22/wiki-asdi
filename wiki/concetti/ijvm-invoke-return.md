@@ -18,11 +18,11 @@ Il chiamante pone OBJREF e parametri sullo stack; INVOKEVIRTUAL ha come operando
 La sequenza descritta nelle slide: trova l'indirizzo del metodo, identifica OBJREF e la base del nuovo LV dai parametri, calcola l'indirizzo per salvare il PC del chiamante (link pointer), memorizza quel puntatore al posto di OBJREF, salva vecchio PC e LV e inizializza PC alla prima istruzione utile.
 IRETURN: legge link pointer da LV, recupera PC e LV salvati, trasferisce il valore in cima allo stack nella posizione di OBJREF, pone SP lì e ripristina i registri del chiamante. Il frame del chiamato è logicamente rimosso.
 
-![[asdi-l15-8-il-p7.jpg]]
+![[asdi-l15-8-il-p9-fig1.png]]
 
-![[asdi-l15-8-il-p9.jpg]]
+![[asdi-l15-8-il-p9-fig2.png]]
 
-![[asdi-l15-8-il-p10.jpg]]
+![[asdi-l15-8-il-p10-fig1.png]]
 
 ### Verifica degli indirizzi nella figura di INVOKEVIRTUAL · [[8-Il livello microarchitetturale - MIC1.pdf#page=7|p. 7]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=10|10]]
 
@@ -33,8 +33,6 @@ Nell'esempio il chiamante impila OBJREF e poi tre parametri. SP punta al paramet
 Chiamando L la base del nuovo frame e d la dimensione indicata per la sua area locale, il link pointer è L + d. La parola in L, prima occupata da OBJREF, contiene ora questo indirizzo. In L + d si salva il PC del chiamante e in L + d + 1 il suo LV. Il nuovo SP indica quest'ultima parola. Per trovare il primo opcode si superano i quattro byte dell'intestazione nella method area.
 
 Al ritorno occorre leggere il puntatore prima di sovrascriverlo con il risultato. IRETURN recupera i due valori salvati, lascia la parola restituita in L e porta SP su L. Il chiamante ritrova così un unico valore al posto di OBJREF e dei tre parametri.
-
-![[asdi-l15-8-il-p8.jpg]]
 
 ## Perché importa
 

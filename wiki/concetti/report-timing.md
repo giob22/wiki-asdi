@@ -19,7 +19,15 @@ Controlla separatamente setup (MAX), hold (MIN) e larghezza degli impulsi richie
 
 Aumenta progressivamente la frequenza e ripeti l'analisi fino alla comparsa di una violazione. Nel caso intra-clock, dal peggior slack di setup WNS si stima $T_{min}=T-\mathrm{WNS}$, quindi $f_{max} = 1/T_{min}$. Sottrarre un valore negativo allunga il periodo necessario. Con i valori del percorso precedente, se fosse il peggiore, si ritroverebbe $10-2=8$ ns.
 
-![[asdi-l19-vivado-p10.jpg]]
+**Lettura del Design Timing Summary di p. 10.**
+
+| Controllo | Margine peggiore | Somma dei margini negativi | Estremi in violazione / verificati |
+|---|---|---|---|
+| Setup | WNS 0,066 ns | TNS 0,000 ns | 0 / 46285 |
+| Hold | WHS 0,028 ns | THS 0,000 ns | 0 / 46285 |
+| Larghezza impulsi | WPWS 3,000 ns | TPWS 0,000 ns | 0 / 15989 |
+
+Tutti i vincoli indicati sono rispettati. Il margine più piccolo riguarda l’hold. Per stimare il periodo minimo si usa invece il margine di setup.
 
 ## Perché importa
 

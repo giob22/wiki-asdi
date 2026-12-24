@@ -21,11 +21,26 @@ $$
 
 Esempio su quattro bit: X=3=0011, Y=5=0101, Z=6=0110. Colonne da destra: 1+1+0=2→t0=0,cs0=1; 1+0+1=2→t1=0,cs1=1; 0+1+1=2→t2=0,cs2=1; 0+0+0=0. T=0000, CS=0111, shift=1110=14, somma esatta. Un unico RCA finale combina T e carry traslato. Collegando più carry-save logic si riducono molti termini a due, con peso conservato a ogni stadio. L'implementazione strutturale usa FA in parallelo prima dell'RCA finale.
 
-![[asdi-l10-5-macchine-p33.jpg]]
+![[asdi-l10-5-macchine-p33-fig1.png]]
 
 **Lettura dei due generate.** N vale 8 per default. Il primo livello usa un full adder per colonna senza dipendenza fra colonne. Il secondo somma i riporti differiti.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+entity carry_save is
+  generic(N : natural := 8);
+  port(X, Y, Z : in std_logic_vector(N-1 downto 0);
+       s : out std_logic_vector(N+1 downto 0));
+end carry_save;
+architecture structural of carry_save is
+  component full_adder is
+    port(a, b, cin : in std_logic;
+         r, cout : out std_logic);
+  end component;
+  signal cs : std_logic_vector(N-1 downto 0);
+  signal t, temp : std_logic_vector(N downto 0);
+begin
 cs0ton1: for i in 0 to N-1 generate
   csi: full_adder port map(X(i),Y(i),Z(i),t(i),cs(i));
 end generate;
@@ -40,9 +55,7 @@ t(N) estende con zero la somma parziale. temp(0) inizializza il riporto della ca
 
 > ⚠️ Contraddizione: il frammento visibile si interrompe al secondo end generate. Il vettore s è dichiarato da N+1 a 0 ma qui sono assegnati solo gli indici da 1 a N. I due estremi corrispondono alla somma t(0) e al riporto finale temp(N).
 
-![[asdi-l10-5-macchine-p34.jpg]]
-
-![[asdi-l10-5-macchine-p35.jpg]]
+![[asdi-l10-5-macchine-p35-fig1.png]]
 
 ### Dai tempi delle singole colonne all’albero 3 a 2 · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=33|p. 33]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=35|35]]
 

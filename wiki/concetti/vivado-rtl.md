@@ -19,7 +19,7 @@ Per sintetizzare su Artix-7 il corso usa AMD Vivado, con Documentation Navigator
 2. Descrivi come cambiano i dati tra registri attraverso porte, mux, addizionatori e moltiplicatori. I Language Template propongono costrutti adatti alla sintesi anche per memorie e registri.
 3. In **RTL Analysis** esplora la rete logica. Nello schema RTL segui operandi, selezioni e destinazione dei risultati prima della mappatura sulla tecnologia.
 
-![[asdi-l18-vivado-p3.jpg]]
+![[asdi-l18-vivado-p3-fig1.png]]
 
 ## Perché importa
 

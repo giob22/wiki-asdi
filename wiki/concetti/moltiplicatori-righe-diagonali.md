@@ -17,11 +17,11 @@ Per quattro bit la somma per righe aggiunge una riga di prodotti parziali alla s
 
 Nella somma per diagonali il carry passa alla riga successiva in diagonale anziché rippling sulla stessa riga. L'esempio 4×4 mostra percorso critico 7 contro 9 tempi elementari; il numero di HA/FA è uguale (tre righe da quattro contro quattro da tre). I due circuiti hanno struttura ripetitiva integrabile; la diagonale è più veloce.
 
-![[asdi-l10-5-macchine-p47.jpg]]
+![[asdi-l10-5-macchine-p47-fig1.png]]
 
-![[asdi-l10-5-macchine-p48.jpg]]
+![[asdi-l10-5-macchine-p48-fig1.png]]
 
-![[asdi-l10-5-macchine-p51.jpg]]
+![[asdi-l10-5-macchine-p51-fig1.png]]
 
 ### Lettura dei tempi sul prodotto a quattro bit · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=48|p. 48]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=52|52]]
 

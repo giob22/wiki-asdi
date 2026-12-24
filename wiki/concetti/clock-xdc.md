@@ -24,7 +24,7 @@ La prima riga seleziona la porta e le assegna pin E3 e standard elettrico LVCMOS
 
 Il periodo vincola i percorsi tra elementi sincroni dello stesso dominio. Per ADATA → D di FLOP1 e BUS → D di FLOP4, `set_input_delay` contabilizza il tempo già consumato a monte. Rimane solo il resto del periodo per il percorso interno. Per CDATA → OUT2, `set_output_delay` riserva tempo al dispositivo a valle.
 
-![[asdi-l19-vivado-p7.jpg]]
+![[asdi-l19-vivado-p7-fig1.png]]
 
 ## Perché importa
 

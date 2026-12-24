@@ -44,9 +44,7 @@ accepted <= '0';
 
 La quarta fase è visibile nel secondo frammento. Il primo termina già all'abbassamento di data_ready. Non contiene un'ulteriore WAIT su accepted basso. Nell'implementazione sincrona le condizioni vengono esaminate in corrispondenza del clock.
 
-![[asdi-l12-6-protocolli-p8.jpg]]
-
-![[asdi-l12-6-protocolli-p9.jpg]]
+![[asdi-l12-6-protocolli-p8-fig1.png]]
 
 ## Perché importa
 

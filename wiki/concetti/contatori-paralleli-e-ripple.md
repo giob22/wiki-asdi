@@ -19,13 +19,23 @@ Per un conteggio crescente nella catena ripple il successivo FF deve commutare q
 
 Implementazione mod-16 seriale: quattro T-FF in catena; S1–S4 collegano le uscite/clock, concatenazione con & per formare la parola di conteggio. La divisione di frequenza per 2 a ogni stadio implica che l'ultimo FF ha frequenza clock/16. Non leggere l'uscita prima della propagazione della catena.
 
-![[asdi-l9-4-progetto-p7.jpg]]
+![[asdi-l9-4-progetto-p7-fig1.png]]
 
-![[asdi-l9-4-progetto-p8.jpg]]
+![[asdi-l9-4-progetto-p7-fig2.png]]
+
+![[asdi-l9-4-progetto-p8-fig1.png]]
 
 **Contatore seriale a quattro stadi.** Il flip-flop della slide inverte il proprio stato solo sul fronte di discesa, salvo il reset asincrono prioritario.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+entity ffT is
+  port(clk, reset : in std_logic; Y : out std_logic);
+end ffT;
+architecture rtl of ffT is
+  signal TY : std_logic;
+begin
 ff: process(clk,reset)
 begin
   if(reset='1') then
@@ -35,21 +45,31 @@ begin
   end if;
 end process;
 Y<=TY;
+end rtl;
 ```
 
 I port map associano nell'ordine clock, reset e uscita. Solo ff1 riceve direttamente C. R raggiunge tutti i componenti.
 
 ```vhdl
+entity cont_16_s is
+  port(C, R : in std_logic;
+       cont : out std_logic_vector(0 to 3));
+end cont_16_s;
+architecture structural of cont_16_s is
+  component ffT is
+    port(clk, reset : in std_logic; Y : out std_logic);
+  end component;
+  signal S1, S2, S3, S4 : std_logic;
+begin
 ff1: ffT port map(C, R, S1);
 ff2: ffT port map(S1, R, S2);
 ff3: ffT port map(S2, R, S3);
 ff4: ffT port map(S3, R, S4);
 cont<=S4 & S3 & S2 & S1;
+end structural;
 ```
 
 S1 cambia a ogni discesa di C. S2 cambia ogni due discese di C, S3 ogni quattro e S4 ogni otto. La concatenazione pone S4 a sinistra e S1 a destra. Nel passaggio da 0111 a 1000 cadono prima S1, poi S2, poi S3 e infine sale S4. Il ritardo si accumula lungo la catena.
-
-![[asdi-l9-4-progetto-p9.jpg]]
 
 ## Perché importa
 

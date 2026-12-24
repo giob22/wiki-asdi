@@ -21,7 +21,7 @@ Il sommatore originale riceve A, B e cin e restituisce sum e cout. Manca una cop
 
 Si ottiene così un percorso temporizzabile da R_in a R_out che il tool può ottimizzare in base al periodo richiesto. Per isolare il contributo combinatorio occorre distinguere nel percorso anche i tempi dei registri.
 
-![[asdi-l19-vivado-p14.jpg]]
+![[asdi-l19-vivado-p14-fig1.png]]
 
 ## Perché importa
 

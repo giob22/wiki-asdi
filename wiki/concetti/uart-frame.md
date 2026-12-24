@@ -17,7 +17,7 @@ Trasmissione un bit alla volta: riduce le linee rispetto al bus parallelo. Sincr
 
 I parametri devono essere concordati: velocità, lunghezza del dato, ordine dei bit, start/stop e eventuale parità. UART usa TX, RX e GND; normalmente trasmette LSB-first. Linea idle alta, start=0, 5–9 bit dati, parità opzionale, uno o due stop=1. Configurazione 8N1: 1 start + 8 dati + nessuna parità + 1 stop = 10 bit; a 9600 bit/s il frame dura 10/9600 s ≃1,042 ms e la capacità utile massima è 7680 bit/s. I dispositivi devono condividere il baud concordato: la differenza massima del 10% indicata nella slide non va interpretata come garanzia universale, dipende dai tempi di campionamento e dal frame.
 
-![[asdi-l13-7-interfaccia-p5.jpg]]
+![[asdi-l13-7-interfaccia-p5-fig1.png]]
 
 ### Parametri da concordare prima dello start · [[7-Interfaccia seriale.pdf#page=3|p. 3]]–[[7-Interfaccia seriale.pdf#page=5|5]]
 

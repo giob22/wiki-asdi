@@ -21,7 +21,9 @@ Calcolo del margine sul percorso da registro a registro.
 
 **Hold, percorso più veloce.** Ora conta lo stesso fronte. Il vecchio dato deve restare stabile dopo il campionamento. Se il nuovo dato attraversa troppo rapidamente FF1 e la logica può sovrascriverlo. Perciò Vivado verifica i ritardi minimi per hold e massimi per setup. I 2 ns calcolati sopra misurano il solo margine di setup.
 
-![[asdi-l19-vivado-p8.jpg]]
+![[asdi-l19-vivado-p8-fig1.png]]
+
+![[asdi-l19-vivado-p8-fig2.png]]
 
 ## Perché importa
 

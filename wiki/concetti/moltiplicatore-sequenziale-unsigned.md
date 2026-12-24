@@ -17,10 +17,6 @@ L'algoritmo manuale somma $x_i 2^iY$ al parziale. Per X=13=1101 e Y=10=1010 i pa
 
 La versione alternativa accumula Y se il bit corrente di X vale 1 e poi trasla A.Q di una posizione a destra, ogni volta. Un mux seleziona Y oppure zero, un sommatore lavora sulla sola metà alta A e Q contiene inizialmente X; i bit consumati di Q lasciano posto ai bit del prodotto. Il registro di carry preserva eventuale bit oltre A durante lo shift. Al termine di n iterazioni A.Q è il prodotto. Si usa meno hardware di una matrice parallela pagando n passi temporali.
 
-![[asdi-l10-5-macchine-p69.jpg]]
-
-![[asdi-l10-5-macchine-p71.jpg]]
-
 ### Prodotto 13 × 10 nei registri · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=68|p. 68]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=71|71]]
 
 Parti da A = 0000, Q = 1101 e M = 1010. Il bit meno significativo di Q decide se aggiungere M alla metà alta. Conserva anche il riporto della somma prima di far scorrere a destra l'intera concatenazione.

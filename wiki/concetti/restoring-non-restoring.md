@@ -20,14 +20,6 @@ Un comparatore unsigned decide dal primo bit differente partendo da sinistra. Si
 
 Architettura: registro M conserva V, A.Q conserva dividendo iniziale e poi resto/quoziente, S il segno, adder/subtractor, contatore e CU. Si azzera S e COUNT, si caricano A,Q,M, si fa left shift, si somma M se il segno precedente è 1, altrimenti si sottrae. Q[0] riceve NOT S dopo l'operazione. Si ripete per n passi; se S=1 a fine ciclo si somma M al resto. Q contiene il quoziente, A il resto. Verifica finale obbligatoria R≥0, R<V e D=Q·V+R.
 
-![[asdi-l11-5-macchine-p103.jpg]]
-
-![[asdi-l11-5-macchine-p105.jpg]]
-
-![[asdi-l11-5-macchine-p107.jpg]]
-
-![[asdi-l11-5-macchine-p108.jpg]]
-
 ### La stessa divisione senza ripristino immediato · [[5-Macchine aritmetiche_9CFU.pdf#page=101|p. 101]]–[[5-Macchine aritmetiche_9CFU.pdf#page=108|108]]
 
 Il comparatore delle slide usa le uscite α e β per maggiore e minore. Se entrambe sono zero i valori coincidono, la sottrazione dà resto zero e il bit del quoziente è **uno**. Lo stesso criterio si ottiene controllando che la differenza sia non negativa.

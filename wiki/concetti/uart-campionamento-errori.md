@@ -23,7 +23,7 @@ Il ricevitore rileva il fronte di start e campiona a frequenza multipla del baud
 
 L'IRQ di ricezione segnala frame ricevuto; l'IRQ TX segnala che il buffer è vuoto perché il dato è stato trasferito nello shift register, non necessariamente trasmissione fisica conclusa.
 
-![[asdi-l13-7-interfaccia-p6.jpg]]
+![[asdi-l13-7-interfaccia-p6-fig1.png]]
 
 ### Dal fronte di start alla diagnosi di errore · [[7-Interfaccia seriale.pdf#page=6|p. 6]]–[[7-Interfaccia seriale.pdf#page=8|8]]
 

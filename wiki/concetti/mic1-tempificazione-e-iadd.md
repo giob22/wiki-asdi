@@ -35,11 +35,17 @@ IADD3  MDR=TOS=MDR+H; Write; goto MAIN1
 2. Durante l'attesa, H conserva x prelevato da TOS. A fine ciclo MDR riceve y.
 3. La ALU somma MDR e H. TOS e MDR ricevono y+x, la scrittura aggiorna la parola indirizzata da MAR e il controllo torna a MAIN1. La pila ha perso una posizione e TOS è di nuovo coerente con la memoria.
 
-![[asdi-l15-8-il-p19.jpg]]
+![[asdi-l15-8-il-p19-fig1.png]]
 
-![[asdi-l15-8-il-p21.jpg]]
+Con SOURCE sul bus B e H sull’altro ingresso, le espressioni ammesse per DEST nella tabella MAL di p. 21 sono le seguenti.
 
-![[asdi-l15-8-il-p22.jpg]]
+| Famiglia | Espressioni |
+|---|---|
+| Trasferimento e complemento bit a bit | H, SOURCE, NOT H, NOT SOURCE |
+| Somma | H + SOURCE, H + SOURCE + 1, H + 1, SOURCE + 1 |
+| Differenza e negazione aritmetica | SOURCE − H, SOURCE − 1, −H |
+| Logica | H AND SOURCE, H OR SOURCE |
+| Costante | 0, 1, −1 |
 
 ### Controllare la legalità di una riga MAL · [[8-Il livello microarchitetturale - MIC1.pdf#page=19|p. 19]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=22|22]]
 

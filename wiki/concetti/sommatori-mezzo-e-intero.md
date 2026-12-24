@@ -41,8 +41,6 @@ end dataflow;
 
 La prima assegnazione calcola la parità dei tre ingressi. La seconda genera un riporto se a e b valgono entrambi uno oppure se ne vale uno solo e arriva c_in. Le due assegnazioni sono concorrenti.
 
-![[asdi-l10-5-macchine-p10.jpg]]
-
 ## Perché importa
 
 Sommatori RCA, CLA, carry-select e carry-save; moltiplicatori paralleli e sequenziali, Robertson e Booth.

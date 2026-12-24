@@ -19,7 +19,7 @@ P=\sum_{i=0}^{n-1}\sum_{j=0}^{m-1}a_ib_j2^{i+j}.
 $$
 Ogni prodotto di bit è una AND; si allineano per peso i+j. L'esempio delle slide A=13=1101, B=11=1011 produce quattro righe: 13·1=13, 13·2=26, 13·4·0=0, 13·8=104; totale 143=10001111. Prima fase: tutte le AND in parallelo. Seconda: somma della matrice per righe, diagonali o colonne. Si possono anche riusare cellule MAC oppure elaborare in serie.
 
-![[asdi-l10-5-macchine-p42.jpg]]
+![[asdi-l10-5-macchine-p42-fig1.png]]
 
 ## Perché importa
 

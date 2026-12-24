@@ -18,11 +18,9 @@ Il moltiplicatore distribuisce Y lungo le righe e X lungo le diagonali. Le celle
 
 **Tempi della matrice 4 × 4.** Nella cella ottimizzata due livelli logici costano 2T. Per valutare una cella si attende l'ultimo ingresso disponibile e si somma 2T. Sulla prima riga i riporti avanzano a 2T, 4T, 6T e 8T. Leggendo le uscite dal peso minore a quello maggiore si ottengono 2T, 6T, 10T, 14T, 16T, 18T, 20T e 20T. Somma e riporto dell'ultima cella sono disponibili insieme. Il prodotto completo richiede quindi 20T.
 
-![[asdi-l10-5-macchine-p55.jpg]]
+![[asdi-l10-5-macchine-p56-fig1.png]]
 
-![[asdi-l10-5-macchine-p56.jpg]]
-
-![[asdi-l10-5-macchine-p57.jpg]]
+![[asdi-l10-5-macchine-p57-fig1.png]]
 
 ## Perché importa
 

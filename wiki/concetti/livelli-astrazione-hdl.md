@@ -20,8 +20,6 @@ Distinguere VHDL dataflow, strutturale, comportamentale e RTL.
 
 Per leggere uno schema RTL, individua prima i registri che mantengono lo stato. Segui poi i loro segnali di uscita attraverso i blocchi combinatori fino agli ingressi dei registri di destinazione. La descrizione strutturale esplicita queste connessioni, quella dataflow può esprimere le singole funzioni, un processo può descrivere l'aggiornamento al fronte.
 
-![[asdi-l6-1-introduzione-p7.jpg]]
-
 ## Perché importa
 
 Obiettivi, tecnologie ASIC e FPGA, livelli di astrazione e flusso di progetto del corso.

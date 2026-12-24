@@ -19,11 +19,13 @@ Una **LUT** memorizza in SRAM la tabella di verità. Sei ingressi indirizzano $2
 
 **Mux 16 a 1.** Dividi i sedici dati in quattro gruppi da quattro. Ogni LUT usa quattro ingressi per i dati e due per la selezione interna. F7AMUX e F7BMUX scelgono fra coppie di risultati con il terzo bit di selezione. F8MUX usa il quarto per scegliere fra i due superstiti. Si passa da 16 dati a 4, poi a 2 e infine a 1. Con ingressi comuni gli stessi livelli estendono le funzioni da sei a sette e otto variabili.
 
-![[asdi-l17-overview-p7.jpg]]
+![[asdi-l17-overview-p7-fig1.png]]
 
-![[asdi-l17-overview-p9.jpg]]
+![[asdi-l17-overview-p7-fig2.png]]
 
-![[asdi-l17-overview-p10.jpg]]
+![[asdi-l17-overview-p9-fig1.png]]
+
+![[asdi-l17-overview-p10-fig1.png]]
 
 ## Perché importa
 

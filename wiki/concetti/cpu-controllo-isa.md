@@ -17,7 +17,7 @@ Controllo cablato: rete logica per generare i comandi delle istruzioni; segnali 
 
 Nel datapath a bus unico ogni registro bidirezionale ha due controlli indipendenti Rin e Rout; solo una sorgente alla volta deve pilotare il bus, molte destinazioni possono leggere. Y e Z sono registri temporanei dell'ALU; MAR/MDR gestiscono memoria; IR contiene istruzione; PC il prossimo indirizzo.
 
-![[asdi-l14-7-controllo-p11.jpg]]
+![[asdi-l14-7-controllo-p11-fig1.png]]
 
 ### Seguire un trasferimento sul bus unico · [[7-Controllo cablato e microprogrammato.pdf#page=9|p. 9]]–[[7-Controllo cablato e microprogrammato.pdf#page=12|12]]
 
@@ -25,9 +25,11 @@ Un segnale out seleziona chi pilota il bus. Un segnale in abilita il registro ch
 
 La rete cablata produce direttamente questa successione in funzione di istruzione e fase. Nella versione microprogrammata ogni parola di controllo determina quali segnali attivare insieme e il sequenziatore sceglie la parola successiva.
 
-![[asdi-l14-7-controllo-p10.jpg]]
+![[asdi-l14-7-controllo-p10-fig1.png]]
 
-![[asdi-l14-7-controllo-p12.jpg]]
+![[asdi-l14-7-controllo-p12-fig1.png]]
+
+![[asdi-l14-7-controllo-p12-fig2.png]]
 
 ## Perché importa
 

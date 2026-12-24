@@ -32,7 +32,7 @@ $$
 
 Le reti calcolano i carry direttamente dagli ingressi anziché concatenarli. Nel modello della slide il ritardo è 5Δ, area $(n^2+9n)/2$; con ottimizzazione si usa propagate XOR, utile anche per S=XOR(P,c_i), e il ritardo scende a 4Δ. Il modello a più ingressi ideali non implica tempo costante in tutte le tecnologie.
 
-![[asdi-l10-5-macchine-p24.jpg]]
+![[asdi-l10-5-macchine-p24-fig1.png]]
 
 ### Dalla propagazione OR alla propagazione XOR · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=22|p. 22]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=25|25]]
 
@@ -42,7 +42,7 @@ Per quattro bit, con le porte a più ingressi del modello delle slide, il primo 
 
 > ⚠️ Contraddizione: nei due schemi la coppia più a destra è etichettata P0, G1. Poiché proviene da x0 e y0, la generazione corrispondente è G0.
 
-![[asdi-l10-5-macchine-p25.jpg]]
+![[asdi-l10-5-macchine-p25-fig1.png]]
 
 ## Perché importa
 

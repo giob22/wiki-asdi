@@ -29,8 +29,6 @@ Per ADD (R3), R1, dove il primo operando è memoria[R3], con istruzione di 4 byt
 
 Il wait allinea l'accesso a memoria; Y conserva R1 mentre il bus preleva l'altro operando. Il risultato viene prima registrato in Z, poi in R1.
 
-![[asdi-l14-7-controllo-p14.jpg]]
-
 ### Separare le due letture e gli usi di Z · [[7-Controllo cablato e microprogrammato.pdf#page=13|p. 13]]–[[7-Controllo cablato e microprogrammato.pdf#page=14|14]]
 
 Nelle fasi 1–4 l'indirizzo viene da PC. Mentre la memoria cerca l'istruzione, Z conserva PC + 4 e lo trasferisce a PC. Al termine dell'attesa MDR contiene l'istruzione, che passa in IR. Nelle fasi 5–7 l'indirizzo viene invece da R3. Durante questa seconda attesa si salva R1 in Y. MDR ora contiene un operando. Nelle fasi 8–9 Z conserva la somma Y + MDR, che passa in R1. I due impieghi di Z sono separati dal completamento del fetch.

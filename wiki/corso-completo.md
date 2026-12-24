@@ -167,10 +167,10 @@ SIGNAL myint : integer range -10 TO 15;
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
-....
+-- ....
 signal sig  : signed(2 downto 0);
 signal sig1 : unsigned(2 downto 0);
-....
+-- ....
 sig  <= "101";   -- sig  = -3
 sig1 <= "101";   -- sig1 = 5
 ```
@@ -229,9 +229,11 @@ SIGNAL v : VectorT (5 downto -5);
 > ⚠️ Contraddizione: nella slide è scritto `ARAY`; la parola chiave è `ARRAY`.
 
 - Un elemento si indica con nome e indici: `a(1)`, `b(1, 1)`. Una **slice** di elementi contigui di un array monodimensionale si indica con un range: `a(8 TO 15)` è un vettore di 8 elementi di `a`.
-- Dato `TYPE c IS ARRAY (1 TO 4) of bit;`, si assegna un oggetto di tipo `c` con la notazione **posizionale** o con l'**associazione per nome** (l'ordine non conta); le due si possono mescolare, con `others` per tutti gli elementi non specificati.
+- Si assegna un oggetto di tipo `c` con la notazione **posizionale** o con l'**associazione per nome** (l'ordine non conta); le due si possono mescolare, con `others` per tutti gli elementi non specificati.
 
 ```vhdl
+TYPE c IS ARRAY (1 TO 4) of bit;
+
 segnale_c <= ('1','0','1','1');                          -- posizionale
 segnale_c <= (1 => '1', 3 => '1', 4 => '1', 2 => '0');   -- per nome
 segnale_c <= (1 => '1', 2 => '0', 3 => '1', 4 => '1');
@@ -325,7 +327,7 @@ TYPE a_new_record_type IS RECORD
 END RECORD;
 
 VARIABLE example_1 : a_new_record_type;
-...
+-- ...
 instr_1.id1 := elem_type_1;
 instr_1.id2 := elem_type_1;
 instr_1.id3 := elem_array_type_2;
@@ -375,7 +377,11 @@ ALIAS z_flag : BIT IS flag_register(0);
 
 ### Subtype · [[1-Principali elementi sintattici VHDL.pdf#page=23|p. 23]]–[[1-Principali elementi sintattici VHDL.pdf#page=24|24]]
 
-1. Un subtype usa un sottoinsieme dei valori di un tipo: `SUBTYPE digits IS character RANGE '0' to '9';`
+1. Un subtype usa un sottoinsieme dei valori di un tipo:
+
+```vhdl
+SUBTYPE digits IS character RANGE '0' to '9';
+```
 2. Un subtype rende constrained un array unconstrained, fissando i limiti degli indici:
 
 ```vhdl
@@ -390,7 +396,12 @@ SUBTYPE natural  IS integer RANGE 0 TO highest_integer;
 SUBTYPE positive IS integer RANGE 1 TO highest_integer;
 ```
 
-- Un subtype è **completamente compatibile** con il suo tipo base: `SUBTYPE compatible_nibble_bits IS BIT_VECTOR (3 DOWNTO 0);` è compatibile con `BIT_VECTOR`. Invece il **nuovo tipo** `TYPE nibble_bits IS ARRAY (3 DOWNTO 0) OF BIT;` **non** è compatibile con `BIT_VECTOR`.
+Un subtype rimane compatibile con BIT_VECTOR. La dichiarazione TYPE crea invece un tipo distinto.
+
+```vhdl
+SUBTYPE compatible_nibble_bits IS BIT_VECTOR (3 DOWNTO 0);
+TYPE nibble_bits IS ARRAY (3 DOWNTO 0) OF BIT;
+```
 
 ### Attributi · [[1-Principali elementi sintattici VHDL.pdf#page=25|p. 25]]
 
@@ -461,7 +472,11 @@ Il numero tra parentesi è la dimensione dell'array (senza numero si intende la 
 
 #### Attributi dei segnali · [[1-Principali elementi sintattici VHDL.pdf#page=29|p. 29]]–[[1-Principali elementi sintattici VHDL.pdf#page=31|31]]
 
-Per `SIGNAL s1 : BIT;` (colonna T/E: **EV** = basato sugli eventi, **TR** = basato sulle transazioni; «Kind» dice se l'attributo è un segnale o un valore):
+```vhdl
+SIGNAL s1 : BIT;
+```
+
+Nella colonna T/E: **EV** = basato sugli eventi, **TR** = basato sulle transazioni; «Kind» dice se l'attributo è un segnale o un valore.
 
 | Attributo | T/E | Esempio | Kind | Tipo | Descrizione |
 |---|---|---|---|---|---|
@@ -1272,7 +1287,14 @@ Esempio nel caso **0-delay** (si considera solo il comportamento, non la tempifi
 
 ### Delta cycle · [[4-Tecniche di simulazione e ritardi.pdf#page=8|p. 8]]–[[4-Tecniche di simulazione e ritardi.pdf#page=10|10]]
 
-- Un'assegnazione senza ritardo ha ritardo 0: `w <= NOT a;` equivale a `w <= NOT a AFTER 0ns;`.
+- Le due forme equivalenti hanno ritardo zero.
+
+```vhdl
+w <= NOT a;
+-- oppure
+w <= NOT a AFTER 0 ns;
+```
+
 - La transazione è schedulata per lo stesso istante dell'assegnazione, ma il simulatore la esegue nel **ciclo di simulazione successivo**, il **delta cycle** successivo.
 - Il tempo di simulazione ha la forma $x_1 T + x_2 \delta$, dove $T$ è un tempo (ns, ms, s) e $\delta$ (delta) è un ciclo di simulazione che **non corrisponde a tempo reale**: una transazione con tempo zero scade un delta dopo essere stata posta sul segnale.
 - Il delta serve solo per lo scheduling: un miliardo di delta non fanno un femtosecondo.
@@ -1473,23 +1495,35 @@ END PROCESS;                                 WAIT ON (segnale_1, ..., segnale_n)
 ### Variabili · [[5-Descrizione Comportamentale.pdf#page=11|p. 11]]–[[5-Descrizione Comportamentale.pdf#page=12|12]]
 
 - Le variabili rappresentano lo **stato** del sottosistema descritto dal process o **risultati intermedi** dell'elaborazione.
-- Ogni variabile ha una dichiarazione (tipo, valore di inizializzazione): `VARIABLE nome_variabile : tipo;`
+- Ogni variabile ha una dichiarazione (tipo, valore di inizializzazione):
+
+```vhdl
+VARIABLE nome_variabile : tipo;
+```
 - Si assegna con `:=` (analogo a `<=` per i segnali).
 - Segnale e variabile sono oggetti completamente diversi per la **tempificazione**:
   - un'assegnazione di segnale `<=` comporta la **schedulazione** di un evento (al più un delta dopo) e non è mai immediata;
   - un'assegnazione di variabile `:=` non schedula nessun evento ed è **immediata**.
 
 ```vhdl
-process(A)                         process(A)
-begin                                variable v_temp : integer;
-  s_temp <= A + 1;                 begin
-  Y_sig  <= s_temp + 1;              v_temp := A + 1;
-end process;                         Y_var  <= v_temp + 1;
-                                   end process;
+process(A)
+begin
+  s_temp <= A + 1;
+  Y_sig <= s_temp + 1;
+end process;
 ```
 
-- A sinistra: `Y_sig <= s_temp + 1` usa il **vecchio** valore di `s_temp`; poiché il process ha solo `A` nella sensitivity list, si sospende e `Y_sig` non assume mai il valore desiderato.
-- A destra: `Y_var <= v_temp + 1` usa il **nuovo** valore di `v_temp`, aggiornato immediatamente.
+```vhdl
+process(A)
+  variable v_temp : integer;
+begin
+  v_temp := A + 1;
+  Y_var <= v_temp + 1;
+end process;
+```
+
+- Nel primo processo: `Y_sig <= s_temp + 1` usa il **vecchio** valore di `s_temp`; poiché il process ha solo `A` nella sensitivity list, si sospende e `Y_sig` non assume mai il valore desiderato.
+- Nel secondo processo: `Y_var <= v_temp + 1` usa il **nuovo** valore di `v_temp`, aggiornato immediatamente.
 
 ### Schedulazione degli eventi con segnali e variabili · [[5-Descrizione Comportamentale.pdf#page=13|p. 13]]–[[5-Descrizione Comportamentale.pdf#page=14|14]]
 
@@ -1770,7 +1804,7 @@ ASSERT condition REPORT messagge SEVERITY severity_level;
 - Entrambi si progettano attraverso HDL (tipicamente Verilog e VHDL). La slide osserva che Verilog/SystemVerilog è più usato per ASIC, VHDL più diffuso negli FPGA e in Europa.
 - La decisione progettuale è legata all'uso: una rete di porte ottima in ASIC non è necessariamente ottima nel mapping per FPGA.
 
-![[asdi-l6-1-introduzione-p4.jpg]]
+![[asdi-l6-1-introduzione-p4-fig1.png]]
 
 ### Livelli di astrazione HDL · [[1-Introduzione al corso ASDi.pdf#page=5|p. 5]]–[[1-Introduzione al corso ASDi.pdf#page=7|7]]
 
@@ -1780,8 +1814,6 @@ ASSERT condition REPORT messagge SEVERITY severity_level;
 - Richiamo al linguaggio e ai tre stili: lezioni 1–5.
 
 Per leggere uno schema RTL, individua prima i registri che mantengono lo stato. Segui poi i loro segnali di uscita attraverso i blocchi combinatori fino agli ingressi dei registri di destinazione. La descrizione strutturale esplicita queste connessioni, quella dataflow può esprimere le singole funzioni, un processo può descrivere l'aggiornamento al fronte.
-
-![[asdi-l6-1-introduzione-p7.jpg]]
 
 ### Programma e modalità d'esame · [[1-Introduzione al corso ASDi.pdf#page=8|p. 8]]–[[1-Introduzione al corso ASDi.pdf#page=10|10]]
 
@@ -1813,7 +1845,7 @@ $$
 
 La semplificazione in mappa di Karnaugh accoppia il mintermine 111 rispettivamente a 110, 101 e 011: il bit che varia si elimina. I tre prodotti si calcolano in parallelo e una OR li combina. Per 001 nessun prodotto vale 1; per 101 vale il prodotto $ac$.
 
-![[asdi-l7-2-macchine-p4.jpg]]
+![[asdi-l7-2-macchine-p4-fig1.png]]
 
 ### Multiplexer 4:1: progetto diretto e modulare · [[2-Macchine combinatorie_progetto e principali costrutti VHDL (1).pdf#page=5|p. 5]]–[[2-Macchine combinatorie_progetto e principali costrutti VHDL (1).pdf#page=6|6]]
 
@@ -1832,7 +1864,7 @@ $$
 
 Progetto modulare: due mux 2:1 pilotati da $a_0$ selezionano rispettivamente nelle coppie (A0,A1) e (A2,A3). Un terzo mux sceglie fra le due uscite con $a_1$. Esempio: selezione 10 → primo stadio A0 e A2, secondo stadio sceglie A2. Lo schema è equivalente alla forma SOP, ma riusa tre blocchi esistenti.
 
-![[asdi-l7-2-macchine-p6.jpg]]
+![[asdi-l7-2-macchine-p6-fig1.png]]
 
 ### Multiplexer 2:1 nei diversi stili VHDL · [[2-Macchine combinatorie_progetto e principali costrutti VHDL (1).pdf#page=7|p. 7]]–[[2-Macchine combinatorie_progetto e principali costrutti VHDL (1).pdf#page=13|13]]
 
@@ -1905,20 +1937,33 @@ Il process viene rieseguito al cambiamento di uno qualsiasi dei tre ingressi. Il
 
 La parte dichiarativa dell'architecture contiene i componenti e i segnali interni di collegamento; dopo BEGIN, PORT MAP istanzia le tre copie del mux e connette agli ingressi e all'uscita. I due mux di primo livello producono u0 e u1; il mux finale sceglie con s1. Senza binding esplicito, la slide ricorda l'uso dell'architecture analizzata più recentemente. Per evitare un'implementazione inattesa, si può fissare l'architecture nel binding.
 
-Le tre istanze, nell'ordine della figura, rendono espliciti i due livelli.
+Le istanze mux0 e mux1 compongono il primo livello, mux2 il secondo.
+
+> ⚠️ Contraddizione: il disegno di p. 15 ripete b2 sul quarto ingresso. Il port map collega b3.
 
 ```vhdl
+entity mux_4_1 is
+  port(b0, b1, b2, b3, s0, s1 : in STD_LOGIC;
+       y0 : out STD_LOGIC);
+end mux_4_1;
+architecture structural of mux_4_1 is
+  signal u0 : STD_LOGIC := '0';
+  signal u1 : STD_LOGIC := '0';
+  component mux_2_1
+    port(a0, a1, s : in STD_LOGIC;
+         y : out STD_LOGIC);
+  end component;
+begin
 mux0: mux_2_1
   Port map(a0 => b0, a1 => b1, s => s0, y => u0);
 mux1: mux_2_1
   Port map(a0 => b2, a1 => b3, s => s0, y => u1);
 mux2: mux_2_1
   Port map(a0 => u0, a1 => u1, s => s1, y => y0);
+end structural;
 ```
 
 A sinistra della freccia compare il nome formale del componente, a destra il collegamento effettivo. u0 e u1, prodotti in parallelo, diventano gli ingressi della terza istanza.
-
-![[asdi-l7-2-macchine-p15.jpg]]
 
 ### Testbench e verifica del mux · [[2-Macchine combinatorie_progetto e principali costrutti VHDL (1).pdf#page=16|p. 16]]–[[2-Macchine combinatorie_progetto e principali costrutti VHDL (1).pdf#page=18|18]]
 
@@ -1926,9 +1971,26 @@ Il testbench è una design unit senza porte esterne, che istanzia il blocco da v
 
 Per verificare entrambe le selezioni, fissate a0 e a1 differenti si cambia s da 0 a 1 e si osserva il passaggio dell'uscita da a0 ad a1. Invertendo a0/a1 si controlla anche che nessuna porta sia collegata in modo fisso. La simulazione deve essere letta dopo la stabilizzazione dei segnali.
 
-Il testbench lega esplicitamente il DUT a work.mux_2_1(dataflow). Il vettore input ha indici da 0 a 1, dunque il carattere a sinistra alimenta a0. Ecco il processo degli stimoli, senza i commenti.
+Il testbench lega esplicitamente il DUT a work.mux_2_1(dataflow). Il vettore input ha indici da 0 a 1, dunque il carattere a sinistra alimenta a0. La dichiarazione del componente resta inutilizzata perché utt istanzia direttamente l’entità con la sua architettura.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use work.all;
+entity mux_2_1_tb is
+end mux_2_1_tb;
+architecture mux_2_1 of mux_2_1_tb is
+  component mux_2_1
+    port(a0, a1, s : in STD_LOGIC;
+         y : out STD_LOGIC);
+  end component;
+  signal input : STD_LOGIC_VECTOR(0 to 1) := (others => 'U');
+  signal control : STD_LOGIC := 'U';
+  signal output : STD_LOGIC := 'U';
+begin
+  utt: entity work.mux_2_1(dataflow)
+    port map(a0 => input(0), a1 => input(1),
+             s => control, y => output);
 stim_proc : process
 begin
   wait for 10 ns;
@@ -1946,6 +2008,7 @@ begin
   severity failure;
   wait;
 end process;
+end;
 ```
 
 | Istante | input | control | output dopo la stabilizzazione |
@@ -1958,9 +2021,7 @@ end process;
 
 > ⚠️ Contraddizione: a 35 ns il commento indica correttamente a0 = 1 ma l'assert controlla 0. L'assegnazione a control programma un aggiornamento. Prima del wait finale l'assert vede ancora la vecchia uscita 0. La forma d'onda mostra il successivo passaggio a 1 nello stesso istante fisico, dopo i delta cycle.
 
-![[asdi-l7-2-macchine-p17.jpg]]
-
-![[asdi-l7-2-macchine-p18.jpg]]
+![[asdi-l7-2-macchine-p18-fig1.png]]
 
 *Approfondimenti nel wiki: [[progetto-reti-combinatorie]], [[multiplexer-4-1-composizione]], [[mux-vhdl-stili]], [[mux-strutturale-gerarchia]], [[testbench-mux]]*
 
@@ -1980,7 +2041,7 @@ Un automa è la quintupla $(Q,I,U,t,w)$: Q stati, I ingressi, U uscite. $t:Q\tim
 
 Il grafo usa nodi per stati e archi per transizioni: nell'esempio Mealy si annota ingresso/uscita sull'arco, nel Moore l'uscita nel nodo.
 
-![[asdi-l8-3-macchine-p4.jpg]]
+![[asdi-l8-3-macchine-p4-fig1.png]]
 
 ### Modello di Huffman e struttura di una FSM · [[3-Macchine sequenziali_progetto e descrizione VHDL (1).pdf#page=5|p. 5]]–[[3-Macchine sequenziali_progetto e descrizione VHDL (1).pdf#page=9|9]]
 
@@ -1991,7 +2052,7 @@ Il modello di Huffman separa blocco combinatorio (funzioni t,w) e memoria che re
 - Strutturale: porte e flip-flop istanziati; numero di componenti crescente.
 - Comportamentale: diagramma FSM in process. Con due processi, il primo calcola prossimo stato e uscita, il secondo cattura prossimo stato al clock; si può separare l'uscita in un terzo processo. Alternativa: un solo process sequenziale.
 
-![[asdi-l8-3-macchine-p6.jpg]]
+![[asdi-l8-3-macchine-p6-fig1.png]]
 
 ### FSM in VHDL a uno o due processi · [[3-Macchine sequenziali_progetto e descrizione VHDL (1).pdf#page=10|p. 10]]–[[3-Macchine sequenziali_progetto e descrizione VHDL (1).pdf#page=13|13]]
 
@@ -2048,6 +2109,15 @@ S0 attende il primo 1. S1 lo ricorda anche se ne riceve un altro. Uno 0 porta da
 **Variante a due processi.** Il primo processo reagisce a stato e ingresso. Le stesse scelte del caso precedente ora producono stato_prossimo. Il secondo processo è il solo a scrivere stato_corrente.
 
 ```vhdl
+entity automa is
+  port(i, CLK : in std_logic;
+       Y : out std_logic);
+end automa;
+architecture Behavioral of automa is
+  type stato is (S0, S1, S2);
+  signal stato_corrente : stato := S0;
+  signal stato_prossimo : stato;
+begin
 f_stato_uscita: process(stato_corrente,i)
 begin
   case stato_corrente is
@@ -2092,14 +2162,6 @@ end Behavioral;
 
 Nel passaggio S2 con i alto il primo processo porta Y a uno mentre predispone S0. Al fronte, mem acquisisce S0. Il cambiamento di stato riattiva il primo processo e Y torna a zero. Nella variante a un processo Y viene invece scritta al fronte e mantenuta fino al successivo.
 
-![[asdi-l8-3-macchine-p10.jpg]]
-
-![[asdi-l8-3-macchine-p11.jpg]]
-
-![[asdi-l8-3-macchine-p12.jpg]]
-
-![[asdi-l8-3-macchine-p13.jpg]]
-
 ### Reset e codifica degli stati con la sintesi · [[3-Macchine sequenziali_progetto e descrizione VHDL (1).pdf#page=14|p. 14]]–[[3-Macchine sequenziali_progetto e descrizione VHDL (1).pdf#page=15|15]]
 
 Per agevolare il riconoscimento di una FSM da parte dei tool Xilinx: stato iniziale e reset sincrono o asincrono; sensitivity list completa nel processo combinatorio; assegnazione nel processo sequenziale se si vuole l'uscita registrata.
@@ -2114,7 +2176,29 @@ Per agevolare il riconoscimento di una FSM da parte dei tool Xilinx: stato inizi
 
 Per esempio otto stati richiedono 8 bit in one-hot oppure 3 in codifica binaria compatta ($2^3=8$). L'attributo fsm_encoding of my_state può specificare, tra gli altri, SEQUENTIAL, GRAY, JOHNSON, ONE_HOT o AUTO.
 
-![[asdi-l8-3-macchine-p14.jpg]]
+Nel primo esempio il reset viene campionato al fronte. Nel secondo, una variazione di rst risveglia il processo anche fra due fronti. I commenti indicano i rami lasciati in sospeso a p. 14.
+
+```vhdl
+SYNC_PROC : process (clk)
+begin
+  if rising_edge(clk) then
+    if (reset = '1') then
+      state <= S0;
+    else
+      state <= next_state;
+    end if;
+  end if;
+end process;
+
+process (clk, rst)
+begin
+  if (rst='1') then
+    -- ...
+  elsif (clk'event and clk='1') then
+    -- ...
+  end if;
+end process;
+```
 
 *Approfondimenti nel wiki: [[automi-e-stato]], [[modello-huffman]], [[fsm-vhdl-process]], [[codifica-stati-fsm]]*
 
@@ -2137,9 +2221,16 @@ $$
 
 Esempio: da 0111, Q0, Q1 e Q2 commutano da 1 a 0 e Q3 da 0 a 1; stato 1000. Da 1111 tutti commutano e si torna a 0000.
 
-![[asdi-l9-4-progetto-p4.jpg]]
+Per passare dalla tabella degli stati agli ingressi JK, confronta ciascun bit presente con il corrispondente bit futuro. X indica che quel comando è indifferente.
 
-![[asdi-l9-4-progetto-p5.jpg]]
+| Transizione | J | K |
+|---|---|---|
+| 0 → 0 | 0 | X |
+| 0 → 1 | 1 | X |
+| 1 → 0 | X | 1 |
+| 1 → 1 | X | 0 |
+
+![[asdi-l9-4-progetto-p5-fig1.png]]
 
 ### Contatori per composizione: parallelo e seriale · [[4-Progetto di contatori.pdf#page=6|p. 6]]–[[4-Progetto di contatori.pdf#page=9|9]]
 
@@ -2149,13 +2240,23 @@ Per un conteggio crescente nella catena ripple il successivo FF deve commutare q
 
 Implementazione mod-16 seriale: quattro T-FF in catena; S1–S4 collegano le uscite/clock, concatenazione con & per formare la parola di conteggio. La divisione di frequenza per 2 a ogni stadio implica che l'ultimo FF ha frequenza clock/16. Non leggere l'uscita prima della propagazione della catena.
 
-![[asdi-l9-4-progetto-p7.jpg]]
+![[asdi-l9-4-progetto-p7-fig1.png]]
 
-![[asdi-l9-4-progetto-p8.jpg]]
+![[asdi-l9-4-progetto-p7-fig2.png]]
+
+![[asdi-l9-4-progetto-p8-fig1.png]]
 
 **Contatore seriale a quattro stadi.** Il flip-flop della slide inverte il proprio stato solo sul fronte di discesa, salvo il reset asincrono prioritario.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+entity ffT is
+  port(clk, reset : in std_logic; Y : out std_logic);
+end ffT;
+architecture rtl of ffT is
+  signal TY : std_logic;
+begin
 ff: process(clk,reset)
 begin
   if(reset='1') then
@@ -2165,21 +2266,31 @@ begin
   end if;
 end process;
 Y<=TY;
+end rtl;
 ```
 
 I port map associano nell'ordine clock, reset e uscita. Solo ff1 riceve direttamente C. R raggiunge tutti i componenti.
 
 ```vhdl
+entity cont_16_s is
+  port(C, R : in std_logic;
+       cont : out std_logic_vector(0 to 3));
+end cont_16_s;
+architecture structural of cont_16_s is
+  component ffT is
+    port(clk, reset : in std_logic; Y : out std_logic);
+  end component;
+  signal S1, S2, S3, S4 : std_logic;
+begin
 ff1: ffT port map(C, R, S1);
 ff2: ffT port map(S1, R, S2);
 ff3: ffT port map(S2, R, S3);
 ff4: ffT port map(S3, R, S4);
 cont<=S4 & S3 & S2 & S1;
+end structural;
 ```
 
 S1 cambia a ogni discesa di C. S2 cambia ogni due discese di C, S3 ogni quattro e S4 ogni otto. La concatenazione pone S4 a sinistra e S1 a destra. Nel passaggio da 0111 a 1000 cadono prima S1, poi S2, poi S3 e infine sale S4. Il ritardo si accumula lungo la catena.
-
-![[asdi-l9-4-progetto-p9.jpg]]
 
 ### Riduzione di modulo: esempio mod-6 da mod-8 · [[4-Progetto di contatori.pdf#page=10|p. 10]]–[[4-Progetto di contatori.pdf#page=11|11]]
 
@@ -2187,7 +2298,7 @@ Per ottenere mod-N da mod-M con M potenza di due maggiore di N si usa reset o lo
 
 Esempio mod-6 con mod-8 e reset sincrono: 0→1→2→3→4→5→0. Decodificare 5=101, asserire reset durante tale stato e al prossimo fronte riportare il conteggio a 0. Se decodificassimo 6=110 con reset sincrono, 6 sarebbe erroneamente uno stato osservabile per un intero ciclo. Nel caso asincrono il rilevamento di 6 provoca invece reset immediato (con ritardi reali).
 
-![[asdi-l9-4-progetto-p11.jpg]]
+![[asdi-l9-4-progetto-p11-fig1.png]]
 
 ### Incremento variabile e contatore comportamentale mod-4 · [[4-Progetto di contatori.pdf#page=12|p. 12]]–[[4-Progetto di contatori.pdf#page=13|13]]
 
@@ -2198,6 +2309,13 @@ Un contatore binario mod-4 ideale a due bit scorre 00→01→10→11→00. I due
 Le due versioni usano entrambe la lista (C, CLR). La differenza decisiva è la posizione del test su CLR. Nel primo processo il reset precede il controllo del fronte.
 
 ```vhdl
+entity counters_1 is
+  port(C, CLR : in std_logic;
+       Q : out std_logic_vector(3 downto 0));
+end counters_1;
+architecture archi of counters_1 is
+  signal tmp : std_logic_vector(3 downto 0);
+begin
 process (C, CLR)
 begin
   if (CLR='1') then
@@ -2207,11 +2325,15 @@ begin
   end if;
 end process;
 Q <= tmp;
+end archi;
 ```
 
 Nel secondo il cambio di CLR può risvegliare il processo, ma senza fronte il test esterno fallisce e tmp mantiene il valore.
 
 ```vhdl
+architecture archi of counters_1 is
+  signal tmp : std_logic_vector(3 downto 0);
+begin
 process (C, CLR)
 begin
   if (C'event and C='1') then
@@ -2223,13 +2345,14 @@ begin
   end if;
 end process;
 Q <= tmp;
+end archi;
 ```
 
 > ⚠️ Contraddizione: il titolo dice mod-4. Sia Q sia tmp sono dichiarati std_logic_vector(3 downto 0). Con incremento binario a quattro bit e senza una decodifica di 3, dopo 0011 si ottiene 0100 e si torna a zero dopo 1111, cioè modulo 16. Il frammento non specifica il package che abilita la somma sul vettore.
 
-![[asdi-l9-4-progetto-p12.jpg]]
+Nello schema di p. 12 la scritta Val+1 descrive la selezione unitaria. Se S seleziona V, il registro riceve Val+V. La lettura sul fronte di discesa richiede che la somma sia pronta entro il tempo disponibile fra i due fronti.
 
-![[asdi-l9-4-progetto-p13.jpg]]
+![[asdi-l9-4-progetto-p12-fig1.png]]
 
 *Approfondimenti nel wiki: [[contatori-modulo-e-sintesi]], [[contatori-paralleli-e-ripple]], [[contatori-modulo-ridotto]], [[contatori-incremento-variabile]]*
 
@@ -2275,30 +2398,42 @@ end dataflow;
 
 La prima assegnazione calcola la parità dei tre ingressi. La seconda genera un riporto se a e b valgono entrambi uno oppure se ne vale uno solo e arriva c_in. Le due assegnazioni sono concorrenti.
 
-![[asdi-l10-5-macchine-p10.jpg]]
-
 ### RCA, sottrattore e overflow · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=11|p. 11]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=19|19]]
 
 Una catena di n full adder somma due parole di n bit, passando il riporto uscente allo stadio più significativo. Con carry c0=0 è un sommatore. Il costo nel modello di porta delle slide è 5n porte e il ritardo critico $2\Delta n$, dove Δ è il ritardo di una porta (unità temporale). In complemento a due il carry finale **non coincide** con overflow signed: overflow avviene quando due operandi di pari segno producono risultato di segno opposto. Per esempio a 4 bit 0111+0001=1000, overflow positivo.
 
 Sottrazione $A-B=A+\bar B+1$ modulo $2^n$. Per 5−3 (0101−0011), invertire B=1100, aggiungere 1: 0101+1101=1 0010, risultato 0010. L'addizionatore/sottrattore usa XOR di ciascun bit B con Subtract e c0=Subtract: con 0 B invariato e somma; con 1 B invertito e +1. Nel caso unsigned carry=1 segnala assenza di prestito, mentre in signed si controlla l'overflow. Il VHDL strutturale collega il blocco XOR bit a bit al componente RCA.
 
-![[asdi-l10-5-macchine-p13.jpg]]
-
-![[asdi-l10-5-macchine-p14.jpg]]
+![[asdi-l10-5-macchine-p14-fig1.png]]
 
 **Sommatore e sottrattore a otto bit.** Il segnale complementoy è largo quanto Y. Il generate replica una XOR per ciascuna posizione.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+entity adder_sub is
+  port(X, Y : in std_logic_vector(7 downto 0);
+       cin : in std_logic;
+       Z : out std_logic_vector(7 downto 0);
+       cout : out std_logic);
+end adder_sub;
+architecture structural of adder_sub is
+  component ripple_carry is
+    port(X, Y : in std_logic_vector(7 downto 0);
+         c_in : in std_logic;
+         c_out : out std_logic;
+         Z : out std_logic_vector(7 downto 0));
+  end component;
+  signal complementoy : std_logic_vector(7 downto 0);
+begin
 complemento_y: FOR i IN 0 TO 7 GENERATE
   complementoy(i)<=Y(i) xor cin;
 END GENERATE;
 RA: ripple_carry port map(X, complementoy, cin, cout, Z);
+end structural;
 ```
 
 La stessa linea cin raggiunge le otto XOR e il riporto iniziale di RA. Per cin basso l'operazione è X + Y + 0. Per cin alto è X più il complemento bit a bit di Y più 1. La quarta porta è il riporto finale, la quinta il vettore risultato.
-
-![[asdi-l10-5-macchine-p19.jpg]]
 
 ### Carry look-ahead · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=20|p. 20]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=25|25]]
 
@@ -2321,7 +2456,7 @@ $$
 
 Le reti calcolano i carry direttamente dagli ingressi anziché concatenarli. Nel modello della slide il ritardo è 5Δ, area $(n^2+9n)/2$; con ottimizzazione si usa propagate XOR, utile anche per S=XOR(P,c_i), e il ritardo scende a 4Δ. Il modello a più ingressi ideali non implica tempo costante in tutte le tecnologie.
 
-![[asdi-l10-5-macchine-p24.jpg]]
+![[asdi-l10-5-macchine-p24-fig1.png]]
 
 #### Dalla propagazione OR alla propagazione XOR · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=22|p. 22]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=25|25]]
 
@@ -2331,7 +2466,7 @@ Per quattro bit, con le porte a più ingressi del modello delle slide, il primo 
 
 > ⚠️ Contraddizione: nei due schemi la coppia più a destra è etichettata P0, G1. Poiché proviene da x0 e y0, la generazione corrispondente è G0.
 
-![[asdi-l10-5-macchine-p25.jpg]]
+![[asdi-l10-5-macchine-p25-fig1.png]]
 
 ### Carry select · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=26|p. 26]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=28|28]]
 
@@ -2343,7 +2478,7 @@ T=M T_{FA}+(P-1)T_{MUX}
 $$
 Per P=3,M=4 si ha $4T_{FA}+2T_{MUX}$; costo maggiore del RCA perché i blocchi successivi sono duplicati.
 
-![[asdi-l10-5-macchine-p27.jpg]]
+![[asdi-l10-5-macchine-p27-fig1.png]]
 
 #### Costo della scelta anticipata · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=27|p. 27]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=28|28]]
 
@@ -2361,11 +2496,26 @@ $$
 
 Esempio su quattro bit: X=3=0011, Y=5=0101, Z=6=0110. Colonne da destra: 1+1+0=2→t0=0,cs0=1; 1+0+1=2→t1=0,cs1=1; 0+1+1=2→t2=0,cs2=1; 0+0+0=0. T=0000, CS=0111, shift=1110=14, somma esatta. Un unico RCA finale combina T e carry traslato. Collegando più carry-save logic si riducono molti termini a due, con peso conservato a ogni stadio. L'implementazione strutturale usa FA in parallelo prima dell'RCA finale.
 
-![[asdi-l10-5-macchine-p33.jpg]]
+![[asdi-l10-5-macchine-p33-fig1.png]]
 
 **Lettura dei due generate.** N vale 8 per default. Il primo livello usa un full adder per colonna senza dipendenza fra colonne. Il secondo somma i riporti differiti.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+entity carry_save is
+  generic(N : natural := 8);
+  port(X, Y, Z : in std_logic_vector(N-1 downto 0);
+       s : out std_logic_vector(N+1 downto 0));
+end carry_save;
+architecture structural of carry_save is
+  component full_adder is
+    port(a, b, cin : in std_logic;
+         r, cout : out std_logic);
+  end component;
+  signal cs : std_logic_vector(N-1 downto 0);
+  signal t, temp : std_logic_vector(N downto 0);
+begin
 cs0ton1: for i in 0 to N-1 generate
   csi: full_adder port map(X(i),Y(i),Z(i),t(i),cs(i));
 end generate;
@@ -2380,9 +2530,7 @@ t(N) estende con zero la somma parziale. temp(0) inizializza il riporto della ca
 
 > ⚠️ Contraddizione: il frammento visibile si interrompe al secondo end generate. Il vettore s è dichiarato da N+1 a 0 ma qui sono assegnati solo gli indici da 1 a N. I due estremi corrispondono alla somma t(0) e al riporto finale temp(N).
 
-![[asdi-l10-5-macchine-p34.jpg]]
-
-![[asdi-l10-5-macchine-p35.jpg]]
+![[asdi-l10-5-macchine-p35-fig1.png]]
 
 #### Dai tempi delle singole colonne all’albero 3 a 2 · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=33|p. 33]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=35|35]]
 
@@ -2398,7 +2546,7 @@ P=\sum_{i=0}^{n-1}\sum_{j=0}^{m-1}a_ib_j2^{i+j}.
 $$
 Ogni prodotto di bit è una AND; si allineano per peso i+j. L'esempio delle slide A=13=1101, B=11=1011 produce quattro righe: 13·1=13, 13·2=26, 13·4·0=0, 13·8=104; totale 143=10001111. Prima fase: tutte le AND in parallelo. Seconda: somma della matrice per righe, diagonali o colonne. Si possono anche riusare cellule MAC oppure elaborare in serie.
 
-![[asdi-l10-5-macchine-p42.jpg]]
+![[asdi-l10-5-macchine-p42-fig1.png]]
 
 ### Moltiplicatore a righe RCA e a diagonali · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=44|p. 44]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=52|52]]
 
@@ -2406,11 +2554,11 @@ Per quattro bit la somma per righe aggiunge una riga di prodotti parziali alla s
 
 Nella somma per diagonali il carry passa alla riga successiva in diagonale anziché rippling sulla stessa riga. L'esempio 4×4 mostra percorso critico 7 contro 9 tempi elementari; il numero di HA/FA è uguale (tre righe da quattro contro quattro da tre). I due circuiti hanno struttura ripetitiva integrabile; la diagonale è più veloce.
 
-![[asdi-l10-5-macchine-p47.jpg]]
+![[asdi-l10-5-macchine-p47-fig1.png]]
 
-![[asdi-l10-5-macchine-p48.jpg]]
+![[asdi-l10-5-macchine-p48-fig1.png]]
 
-![[asdi-l10-5-macchine-p51.jpg]]
+![[asdi-l10-5-macchine-p51-fig1.png]]
 
 #### Lettura dei tempi sul prodotto a quattro bit · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=48|p. 48]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=52|52]]
 
@@ -2430,11 +2578,9 @@ Il moltiplicatore distribuisce Y lungo le righe e X lungo le diagonali. Le celle
 
 **Tempi della matrice 4 × 4.** Nella cella ottimizzata due livelli logici costano 2T. Per valutare una cella si attende l'ultimo ingresso disponibile e si somma 2T. Sulla prima riga i riporti avanzano a 2T, 4T, 6T e 8T. Leggendo le uscite dal peso minore a quello maggiore si ottengono 2T, 6T, 10T, 14T, 16T, 18T, 20T e 20T. Somma e riporto dell'ultima cella sono disponibili insieme. Il prodotto completo richiede quindi 20T.
 
-![[asdi-l10-5-macchine-p55.jpg]]
+![[asdi-l10-5-macchine-p56-fig1.png]]
 
-![[asdi-l10-5-macchine-p56.jpg]]
-
-![[asdi-l10-5-macchine-p57.jpg]]
+![[asdi-l10-5-macchine-p57-fig1.png]]
 
 ### Somma per colonne con contatori paralleli · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=58|p. 58]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=66|66]]
 
@@ -2442,19 +2588,15 @@ La somma per colonne conta quanti bit di un dato peso sono 1. Un contatore paral
 
 Rappresentazione a pallini: la matrice iniziale M0 contiene i prodotti delle AND. Ogni compressore somma un gruppo di bit dello stesso peso e produce bit in colonne successive; gli output costituiscono M1, poi M2 e così via finché rimangono due righe. Un solo addizionatore finale produce P. Con veloce addizionatore, il ritardo cresce logaritmicamente nel modello di confronto illustrato, anziché propagare sequenzialmente tutti i riporti.
 
-![[asdi-l10-5-macchine-p62.jpg]]
+![[asdi-l10-5-macchine-p62-fig1.png]]
 
-![[asdi-l10-5-macchine-p65.jpg]]
+![[asdi-l10-5-macchine-p65-fig1.png]]
 
 ### Moltiplicazione sequenziale unsigned · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=67|p. 67]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=71|71]]
 
 L'algoritmo manuale somma $x_i 2^iY$ al parziale. Per X=13=1101 e Y=10=1010 i parziali sono 0→10→10→50→130 (10000010).
 
 La versione alternativa accumula Y se il bit corrente di X vale 1 e poi trasla A.Q di una posizione a destra, ogni volta. Un mux seleziona Y oppure zero, un sommatore lavora sulla sola metà alta A e Q contiene inizialmente X; i bit consumati di Q lasciano posto ai bit del prodotto. Il registro di carry preserva eventuale bit oltre A durante lo shift. Al termine di n iterazioni A.Q è il prodotto. Si usa meno hardware di una matrice parallela pagando n passi temporali.
-
-![[asdi-l10-5-macchine-p69.jpg]]
-
-![[asdi-l10-5-macchine-p71.jpg]]
 
 #### Prodotto 13 × 10 nei registri · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=68|p. 68]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=71|71]]
 
@@ -2478,12 +2620,6 @@ $$
 I primi n−1 bit usano ADD quando valgono 1; l'ultimo usa SUB quando il bit di segno vale 1. Se il moltiplicando è negativo, il latch F diventa 1 appena si esegue un add con bit 1 e garantisce estensione del segno nello shift. Il segno va preservato al passo finale.
 
 Esempio delle slide X=-5 (1011), Y=3 (0011): contributi +3,+6,0,-24, somma -15 (11110001 a 8 bit). X=5, Y=-3: contributi -3,0,-12,0, totale -15. Il datapath di Robertson usa registri A,M,Q, latch F, mux, sommatore/sottrattore, contatore e controllo. Sequenza: azzerare A, COUNT,F; caricare M,Q; eseguire ADD, aggiornare F, shift, incrementare per n−1 iterazioni; SUB finale, shift e uscita A.Q. Occorre distinguere il segno da un carry unsigned.
-
-![[asdi-l10-5-macchine-p76.jpg]]
-
-![[asdi-l10-5-macchine-p77.jpg]]
-
-![[asdi-l10-5-macchine-p79.jpg]]
 
 #### Due prodotti con lo stesso risultato e segno in posizioni diverse · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=76|p. 76]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=79|79]]
 
@@ -2511,9 +2647,7 @@ Posto $x_{-1}=0$, la cifra Booth è $y_i=x_{i-1}-x_i$ (in −1,0,+1). Moltiplica
 
 Per una stringa di 1 consecutivi, un ADD e un SUB sostituiscono molti ADD: ad esempio 0111=8−1. Il datapath usa A,Q,M, Q[-1] inizialmente 0, contatore e sommatore/sottrattore. A ogni ciclo osserva Q[0]Q[-1], esegue l'operazione, shift aritmetico destro della concatenazione, incrementa il contatore; dopo n cicli restituisce A e Q (escluso il bit supplementare). Il caso più negativo richiede attenzione alla larghezza dell'accumulatore.
 
-![[asdi-l10-5-macchine-p81.jpg]]
-
-![[asdi-l10-5-macchine-p84.jpg]]
+![[asdi-l10-5-macchine-p81-fig1.png]]
 
 #### Ricodifica di 10110011 e arresto del moltiplicatore · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=81|p. 81]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=84|84]]
 
@@ -2523,7 +2657,7 @@ Nel circuito l'esame avviene dal lato opposto, partendo da Q[0] e Q[−1]. Lo sh
 
 > ⚠️ Contraddizione: nello pseudocodice a otto bit INCREMENT termina con un salto incondizionato a SCAN, che rende irraggiungibile TEST. Inoltre COUNT[2:0] può rappresentare solo 0–7, quindi il test COUNT < 8 sarebbe sempre vero sul valore memorizzato. L'intento è effettuare otto shift. Per riconoscere l'ottavo si può verificare il valore 7 prima dell'incremento oppure conservare anche il bit di riporto. Il listato originale resta nella figura.
 
-![[asdi-l10-5-macchine-p83.jpg]]
+![[asdi-l10-5-macchine-p83-fig1.png]]
 
 *Approfondimenti nel wiki: [[progetto-unita-aritmetiche]], [[sommatori-mezzo-e-intero]], [[ripple-carry-e-sottrattore]], [[carry-look-ahead]], [[carry-select]], [[carry-save]], [[prodotti-parziali]], [[moltiplicatori-righe-diagonali]], [[moltiplicatore-mac]], [[moltiplicazione-per-colonne]], [[moltiplicatore-sequenziale-unsigned]], [[robertson-complemento-due]], [[booth-moltiplicatore]]*
 
@@ -2540,9 +2674,7 @@ Questa versione è esplicitamente marcata programma 9 CFU. Le slide sulle unità
 
 La macchina combinatoria RCA replica n FA nello spazio. La versione seriale riutilizza un unico FA: al passo i somma X_i,Y_i con C_i, conserva S_i e C_{i+1} in memoria; quindi trasla gli ingressi per presentare i bit seguenti. Il datapath contiene registri shift X,Y,S, registro C e FA. L'unità di controllo genera load, shift e count enable, arrestando dopo n bit. Esempio: 0011+0101. Dal LSB: 1+1+0→S0=0,C=1; 1+0+1→S1=0,C=1; 0+1+1→S2=0,C=1; 0+0+1→S3=1,C=0. Risultato 1000.
 
-![[asdi-l11-5-macchine-p38.jpg]]
-
-![[asdi-l11-5-macchine-p39.jpg]]
+![[asdi-l11-5-macchine-p39-fig1.png]]
 
 #### Segnali di controllo nel sommatore seriale · [[5-Macchine aritmetiche_9CFU.pdf#page=36|p. 36]]–[[5-Macchine aritmetiche_9CFU.pdf#page=39|39]]
 
@@ -2565,10 +2697,6 @@ Le operazioni unsigned, la matrice diagonale, il prodotto per righe e per diagon
 
 Il contatore a due ingressi è un HA, quello a tre è un FA. Non serve un contatore a 1 ingresso (il bit passa direttamente). Prima soluzione: ogni colonna somma i propri bit e tutti i riporti ricevuti; il conteggio genera bit di peso più elevato che alimentano le colonne a sinistra. È irregolare e il ritardo nel modello unitario è 2n−1. Nell'esempio 6×6 la struttura mostra p0…p12, ma il prodotto richiede 12 bit e p12 è sempre 0. Seconda soluzione: si comprimono tutte le colonne indipendenti in una fase, poi si ripete fino a due righe e si usa un unico addizionatore rapido. Si riduce così la dipendenza seriale di colonna in colonna.
 
-![[asdi-l11-5-macchine-p65.jpg]]
-
-![[asdi-l11-5-macchine-p68.jpg]]
-
 #### Dimensionare i contatori e verificare il bit in eccesso · [[5-Macchine aritmetiche_9CFU.pdf#page=63|p. 63]]–[[5-Macchine aritmetiche_9CFU.pdf#page=65|65]]
 
 Con k ingressi si contano da 0 a k valori alti, quindi servono k + 1 codici distinti. Il numero di uscite è il minimo intero r con 2 elevato a r almeno pari a k + 1. Con sette ingressi bastano tre bit, mentre con otto occorre rappresentare anche 1000 e ne servono quattro. Lo stesso salto si ripete da 15 a 16 e da 31 a 32.
@@ -2577,9 +2705,15 @@ Nel circuito a sei bit, p0 proviene direttamente dal prodotto dei due bit meno s
 
 Il massimo prodotto possibile è 63 × 63 = 3969, minore di 4096, peso di p12. L'uscita aggiuntiva è quindi sempre nulla. Nel modello unitario il primo circuito richiede 2 × 6 − 1 = 11 tempi elementari per sommare le colonne.
 
-![[asdi-l11-5-macchine-p63.jpg]]
+| Ingressi del contatore | Bit in uscita |
+|---|---|
+| 2–3 | 2 |
+| 4–7 | 3 |
+| 8–15 | 4 |
+| 16–31 | 5 |
+| 32 | 6 |
 
-![[asdi-l11-5-macchine-p64.jpg]]
+![[asdi-l11-5-macchine-p64-fig1.png]]
 
 ### Parti comuni (MAC, sequenziali e signed) · [[5-Macchine aritmetiche_9CFU.pdf#page=70|p. 70]]–[[5-Macchine aritmetiche_9CFU.pdf#page=92|92]]
 
@@ -2590,8 +2724,6 @@ MAC, prodotto sequenziale unsigned, prodotto signed in complemento a due e Booth
 Per X = 0101 i bit dal meno significativo sono 1, 0, 1, 0. Il quarto è il segno e moltiplica il termine da sottrarre. Con M = 1101 il termine selezionato è quindi 0000. Prima dell'ultimo shift A vale 1110 e deve rimanere 1110. Replicandone il segno si ottiene 1111, con la parte bassa 0001.
 
 > ⚠️ Contraddizione: nell'esempio 9 CFU la riga rossa prima di SUB indica 1101. La riga di risultato e la regola di selezione sono invece coerenti con 0000, come nell'esempio corrispondente della versione 6 CFU. Il prodotto è −15 in entrambe le versioni.
-
-![[asdi-l11-5-macchine-p85.jpg]]
 
 ### Divisione binaria: algoritmo manuale e shift alternativo · [[5-Macchine aritmetiche_9CFU.pdf#page=93|p. 93]]–[[5-Macchine aritmetiche_9CFU.pdf#page=100|100]]
 
@@ -2616,19 +2748,13 @@ Alternativa: traslare il resto parziale verso sinistra e confrontare con V fisso
 
 La prima prova fallisce e il valore 8 va mantenuto. Le tre successive riescono. Il quoziente letto dall'alto è 0111.
 
-![[asdi-l11-5-macchine-p95.jpg]]
-
-![[asdi-l11-5-macchine-p99.jpg]]
+**Divisione manuale di p. 95.** In 111011 diviso 101, il prefisso 111 contiene 101 una volta. Rimane 010. Abbassando 0 si ottiene 100, minore di 101, quindi la seconda cifra è 0. Abbassando 1 si ottiene 1001, da cui si sottrae 101 lasciando 100. Con l’ultimo 1 si ripete la stessa sottrazione. Il quoziente è 1011 e il resto 100. In decimale, 59 = 11 × 5 + 4.
 
 #### Allineamento del divisore e bit abbassato · [[5-Macchine aritmetiche_9CFU.pdf#page=96|p. 96]]–[[5-Macchine aritmetiche_9CFU.pdf#page=100|100]]
 
 Per 123 e 10 le lunghezze effettive sono 7 e 4. Si parte quindi con tre posizioni di scarto. Nella formula della procedura manuale il divisore che viene dimezzato è quello **già allineato**. Il valore iniziale è 10 × 8 = 80, poi 40, 20 e 10.
 
 Con il divisore fisso la coppia A.Q scorre invece a sinistra. Se A è il solo resto intero e b il bit che entra da Q, il valore da provare è 2A + b. La scrittura compatta 2R della figura rappresenta lo spostamento del dividendo parziale con i bit ancora da consumare. Omettere b usando il solo registro A cambierebbe il risultato degli ultimi due passi di 67 diviso 9.
-
-![[asdi-l11-5-macchine-p96.jpg]]
-
-![[asdi-l11-5-macchine-p100.jpg]]
 
 ### Divisione restoring e non-restoring · [[5-Macchine aritmetiche_9CFU.pdf#page=101|p. 101]]–[[5-Macchine aritmetiche_9CFU.pdf#page=108|108]]
 
@@ -2638,14 +2764,6 @@ Un comparatore unsigned decide dal primo bit differente partendo da sinistra. Si
 - Non-restoring: se Δ<0, il successivo passo sarebbe $2(\Delta+V)-V=2\Delta+V$. Si conserva temporaneamente il resto negativo e al prossimo ciclo si usa ADD invece di SUB. Perciò è necessario il segno del resto parziale; al termine se il resto è negativo si corregge aggiungendo V.
 
 Architettura: registro M conserva V, A.Q conserva dividendo iniziale e poi resto/quoziente, S il segno, adder/subtractor, contatore e CU. Si azzera S e COUNT, si caricano A,Q,M, si fa left shift, si somma M se il segno precedente è 1, altrimenti si sottrae. Q[0] riceve NOT S dopo l'operazione. Si ripete per n passi; se S=1 a fine ciclo si somma M al resto. Q contiene il quoziente, A il resto. Verifica finale obbligatoria R≥0, R<V e D=Q·V+R.
-
-![[asdi-l11-5-macchine-p103.jpg]]
-
-![[asdi-l11-5-macchine-p105.jpg]]
-
-![[asdi-l11-5-macchine-p107.jpg]]
-
-![[asdi-l11-5-macchine-p108.jpg]]
 
 #### La stessa divisione senza ripristino immediato · [[5-Macchine aritmetiche_9CFU.pdf#page=101|p. 101]]–[[5-Macchine aritmetiche_9CFU.pdf#page=108|108]]
 
@@ -2684,7 +2802,7 @@ Un protocollo definisce come entità comunicanti scambiano dati e controllo (ese
 - RX completo: A manda REQ; B conferma ACK; prepara dato sul bus e invia strobe che ne valida la consegna.
 - Nell'esempio semisincrono B può chiedere ad A di aspettare (wait) anche se condividono il clock. Un messaggio non obbliga un filo fisico distinto.
 
-![[asdi-l12-6-protocolli-p6.jpg]]
+![[asdi-l12-6-protocolli-p6-fig1.png]]
 
 ### Handshake a quattro fasi e WAIT · [[6-Protocolli di comunicazione.pdf#page=8|p. 8]]–[[6-Protocolli di comunicazione.pdf#page=9|9]]
 
@@ -2719,9 +2837,7 @@ accepted <= '0';
 
 La quarta fase è visibile nel secondo frammento. Il primo termina già all'abbassamento di data_ready. Non contiene un'ulteriore WAIT su accepted basso. Nell'implementazione sincrona le condizioni vengono esaminate in corrispondenza del clock.
 
-![[asdi-l12-6-protocolli-p8.jpg]]
-
-![[asdi-l12-6-protocolli-p9.jpg]]
+![[asdi-l12-6-protocolli-p8-fig1.png]]
 
 *Approfondimenti nel wiki: [[modelli-protocolli]], [[protocolli-handshake]], [[handshake-temporizzazione]]*
 
@@ -2736,7 +2852,7 @@ Trasmissione un bit alla volta: riduce le linee rispetto al bus parallelo. Sincr
 
 I parametri devono essere concordati: velocità, lunghezza del dato, ordine dei bit, start/stop e eventuale parità. UART usa TX, RX e GND; normalmente trasmette LSB-first. Linea idle alta, start=0, 5–9 bit dati, parità opzionale, uno o due stop=1. Configurazione 8N1: 1 start + 8 dati + nessuna parità + 1 stop = 10 bit; a 9600 bit/s il frame dura 10/9600 s ≃1,042 ms e la capacità utile massima è 7680 bit/s. I dispositivi devono condividere il baud concordato: la differenza massima del 10% indicata nella slide non va interpretata come garanzia universale, dipende dai tempi di campionamento e dal frame.
 
-![[asdi-l13-7-interfaccia-p5.jpg]]
+![[asdi-l13-7-interfaccia-p5-fig1.png]]
 
 #### Parametri da concordare prima dello start · [[7-Interfaccia seriale.pdf#page=3|p. 3]]–[[7-Interfaccia seriale.pdf#page=5|5]]
 
@@ -2756,7 +2872,7 @@ Il ricevitore rileva il fronte di start e campiona a frequenza multipla del baud
 
 L'IRQ di ricezione segnala frame ricevuto; l'IRQ TX segnala che il buffer è vuoto perché il dato è stato trasferito nello shift register, non necessariamente trasmissione fisica conclusa.
 
-![[asdi-l13-7-interfaccia-p6.jpg]]
+![[asdi-l13-7-interfaccia-p6-fig1.png]]
 
 #### Dal fronte di start alla diagnosi di errore · [[7-Interfaccia seriale.pdf#page=6|p. 6]]–[[7-Interfaccia seriale.pdf#page=8|8]]
 
@@ -2769,9 +2885,11 @@ La distinzione tra errori segue i punti del percorso. Con RX basso al centro del
 TTL: livelli logici vicino a 0 e Vcc (esempi 3,3–5 V). RS232: livello 0 positivo +3…+15 V, livello 1 negativo −3…−15 V, con migliore tolleranza al rumore. Non collegare direttamente livelli incompatibili. UART definisce framing, caratteri e ordine dei bit, RS232 anche livelli, pin e connettori fisici DE-9/DB-25.
 DTE e DCE si collegano secondo lo standard; DTR/DSR stabiliscono la disponibilità/collegamento, RTS/CTS gestiscono flusso, DCD segnala portante e RI chiamata in arrivo. Un null modem consente comunicazione fra due DTE: nel caso minimo si incrociano TX/RX e si condivide GND.
 
-![[asdi-l13-7-interfaccia-p11.jpg]]
+![[asdi-l13-7-interfaccia-p11-fig1.png]]
 
-![[asdi-l13-7-interfaccia-p12.jpg]]
+![[asdi-l13-7-interfaccia-p11-fig2.png]]
+
+![[asdi-l13-7-interfaccia-p12-fig1.png|525]]
 
 #### Leggere il connettore dal lato DTE · [[7-Interfaccia seriale.pdf#page=11|p. 11]]–[[7-Interfaccia seriale.pdf#page=12|12]]
 
@@ -2797,11 +2915,11 @@ Ogni direzione possiede shift register (PISO per trasmissione, SIPO per ricezion
 
 **Segui il ricevitore nel diagramma.** Idle azzera i contatori finché RXD rimane alto. Alla discesa entra in EightDelay. Con un clock a 16 volte il baud, otto impulsi portano al centro dello start. WaitFor0 e WaitFor1 attendono insieme altri 8 + 8 impulsi. Il primo dato si legge quindi dopo 24 impulsi dall'inizio dello start. GetData comanda rShift e incrementa dataCtr. La sequenza si ripete ogni 16 impulsi. Nella configurazione della figura il conteggio 1010 in binario vale dieci, cioè otto dati, una parità e uno stop. CheckStop abilita il controllo degli errori. Il conteggio dipende dal formato del frame.
 
-![[asdi-l13-7-interfaccia-p13.jpg]]
+![[asdi-l13-7-interfaccia-p13-fig1.png]]
 
-![[asdi-l13-7-interfaccia-p14.jpg]]
+![[asdi-l13-7-interfaccia-p14-fig1.png|525]]
 
-![[asdi-l13-7-interfaccia-p15.jpg]]
+![[asdi-l13-7-interfaccia-p15-fig1.png|525]]
 
 #### Perché il trasmettitore conta dodici intervalli e il ricevitore dieci · [[7-Interfaccia seriale.pdf#page=13|p. 13]]–[[7-Interfaccia seriale.pdf#page=15|15]]
 
@@ -2840,6 +2958,17 @@ Il listato VHDL della slide sceglie in op il cammino condizionato da Cout; il ca
 Il registro di stato controlla start sul fronte. Se è alto forza in1, altrimenti carica next_state. La rete combinatoria pone inizialmente a zero le abilitazioni e i selettori. in1 seleziona e carica A, in2 seleziona e carica B. Il processo combinatorio assegna valori predefiniti prima del case. Ogni stato sovrascrive solo i comandi necessari.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use work.all;
+entity controller is
+  port(clk, start, Cout : in std_logic;
+       selA, enA, selB, enB : out std_logic);
+end controller;
+architecture two_process of controller is
+  type state is (idle, in1, in2, op);
+  signal current_state, next_state : state;
+begin
 Comb: PROCESS (current_state, Cout) IS
 BEGIN
   selA <= '0'; enA <= '0';
@@ -2874,7 +3003,7 @@ END PROCESS;
 
 Con Cout alto la sottrazione è consentita, il nuovo valore entra in A e si ripete la prova. Con Cout basso si abilita B e si torna in attesa. Se start restasse alto a ogni fronte, il registro continuerebbe a caricare in1.
 
-![[asdi-l14-7-controllo-p4.jpg]]
+![[asdi-l14-7-controllo-p4-fig1.png|525]]
 
 Il processo che conserva lo stato usa start con priorità sul percorso ordinario.
 
@@ -2887,9 +3016,8 @@ BEGIN
     END IF;
   END IF;
 END PROCESS reg_state;
+end two_process;
 ```
-
-![[asdi-l14-7-controllo-p5.jpg]]
 
 #### Il caso di uguaglianza nel calcolo del resto · [[7-Controllo cablato e microprogrammato.pdf#page=3|p. 3]]–[[7-Controllo cablato e microprogrammato.pdf#page=5|5]]
 
@@ -2897,17 +3025,27 @@ Per il sottrattore a otto bit il secondo operando viene invertito e si aggiunge 
 
 > ⚠️ Contraddizione: il diagramma indica A−B > 0. Il test su Cout del listato comprende anche l'uguaglianza. Fermarsi prima di memorizzare lo zero restituirebbe B per un multiplo esatto. La fase finale indicata come end nel diagramma corrisponde al ritorno in idle del codice.
 
-![[asdi-l14-7-controllo-p3.jpg]]
+![[asdi-l14-7-controllo-p3-fig1.png]]
 
 ### Microprogrammare A mod B · [[7-Controllo cablato e microprogrammato.pdf#page=6|p. 6]]–[[7-Controllo cablato e microprogrammato.pdf#page=8|8]]
 
 La ROM contiene quattro parole corrispondenti alle fasi della FSM: campi enA, selA, enB, selB, PC_next e JCout. Il microPC indirizza la parola corrente, che fornisce controllo e prossimo indirizzo. A op il microprogramma nominale ritorna a op: JCout segnala che la logica esterna deve decidere in base a Cout. Se Cout=1 si carica A e si ripete; se Cout=0 non si sovrascrive A, si predispone B=0 e si torna a idle (indirizzo 00). Start controlla la partenza; opportuni segnali di enable vengono modificati dalla logica combinatoria. La separazione ROM/logica esterna consente di cambiare sequenza senza riprogettare tutta la rete.
 
-![[asdi-l14-7-controllo-p6.jpg]]
+![[asdi-l14-7-controllo-p6-fig1.png]]
 
 **Costruzione della ROM.** I quattro indirizzi si ottengono dai due bit del PC. Ogni parola raggruppa due bit di indirizzo e cinque bit di controllo.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.std_logic_arith.all;
+use work.all;
+entity MicroROM is
+  port(PC : in unsigned(1 downto 0);
+       PC_next : out unsigned(1 downto 0);
+       JCout, enA, selA, enB, selB : out std_logic);
+end MicroROM;
+architecture synth of MicroROM is
 TYPE Controllo_type IS RECORD
   PC_next : unsigned(1 downto 0);
   JCout : std_logic;
@@ -2918,7 +3056,7 @@ TYPE Controllo_type IS RECORD
 END RECORD;
 ```
 
-Le costanti della figura specificano i campi nell'ordine del record.
+Le costanti della microROM specificano i campi nell'ordine del record.
 
 ```vhdl
 CONSTANT idle : Controllo_type := (
@@ -2950,11 +3088,32 @@ CONSTANT ROM : ROM_type := (
 SIGNAL Controllo : Controllo_type;
 BEGIN
   Controllo <= ROM(conv_integer(PC));
+  PC_next <= Controllo.PC_next;
+  JCout <= Controllo.JCout;
+  enA <= Controllo.enA;
+  selA <= Controllo.selA;
+  enB <= Controllo.enB;
+  selB <= Controllo.selB;
+end synth;
 ```
 
 Nell'architettura del controllore le uscite selA e selB attraversano direttamente il port map. Le abilitazioni della ROM vengono prima raccolte in enA_tmp ed enB_tmp.
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.std_logic_arith.all;
+use work.all;
+entity controller is
+  port(clk, start, Cout : in std_logic;
+       selA, enA, selB, enB : out std_logic);
+end controller;
+architecture microrom of controller is
+  component MicroROM
+  port(PC : in unsigned(1 downto 0);
+       PC_next : out unsigned(1 downto 0);
+       JCout, enA, selA, enB, selB : out std_logic);
+  end component;
 SIGNAL PC_next, PC : unsigned(1 downto 0);
 SIGNAL enA_tmp, enB_tmp, JCout : std_logic;
 BEGIN
@@ -2987,15 +3146,12 @@ END PROCESS reg_PC;
 
 enA <= enA_tmp WHEN JCout='0' ELSE Cout;
 enB <= enB_tmp WHEN JCout='0' ELSE not(Cout);
+end microrom;
 ```
 
-> ⚠️ Contraddizione: nel ramo ELSIF dell'immagine manca il punto e virgola dopo PC_next. Per compilare, l'assegnazione va terminata prima di ELSE.
+> ⚠️ Contraddizione: nel ramo ELSIF della slide manca il punto e virgola dopo PC_next. Per compilare, l'assegnazione va terminata prima di ELSE.
 
 In op con Cout alto nessuna assegnazione cambia PC, che resta a 11. Le due assegnazioni concorrenti abilitano solo A. Quando Cout scende, si abilita invece B e al fronte si torna a 00. Il circuito risolve così il ciclo che la sola ROM ripeterebbe indefinitamente.
-
-![[asdi-l14-7-controllo-p7.jpg]]
-
-![[asdi-l14-7-controllo-p8.jpg]]
 
 ### Controllo della CPU, bus e control word · [[7-Controllo cablato e microprogrammato.pdf#page=9|p. 9]]–[[7-Controllo cablato e microprogrammato.pdf#page=12|12]]
 
@@ -3003,7 +3159,7 @@ Controllo cablato: rete logica per generare i comandi delle istruzioni; segnali 
 
 Nel datapath a bus unico ogni registro bidirezionale ha due controlli indipendenti Rin e Rout; solo una sorgente alla volta deve pilotare il bus, molte destinazioni possono leggere. Y e Z sono registri temporanei dell'ALU; MAR/MDR gestiscono memoria; IR contiene istruzione; PC il prossimo indirizzo.
 
-![[asdi-l14-7-controllo-p11.jpg]]
+![[asdi-l14-7-controllo-p11-fig1.png]]
 
 #### Seguire un trasferimento sul bus unico · [[7-Controllo cablato e microprogrammato.pdf#page=9|p. 9]]–[[7-Controllo cablato e microprogrammato.pdf#page=12|12]]
 
@@ -3011,9 +3167,11 @@ Un segnale out seleziona chi pilota il bus. Un segnale in abilita il registro ch
 
 La rete cablata produce direttamente questa successione in funzione di istruzione e fase. Nella versione microprogrammata ogni parola di controllo determina quali segnali attivare insieme e il sequenziatore sceglie la parola successiva.
 
-![[asdi-l14-7-controllo-p10.jpg]]
+![[asdi-l14-7-controllo-p10-fig1.png]]
 
-![[asdi-l14-7-controllo-p12.jpg]]
+![[asdi-l14-7-controllo-p12-fig1.png]]
+
+![[asdi-l14-7-controllo-p12-fig2.png]]
 
 ### Microfasi di ADD (R3), R1 · [[7-Controllo cablato e microprogrammato.pdf#page=13|p. 13]]–[[7-Controllo cablato e microprogrammato.pdf#page=14|14]]
 
@@ -3033,8 +3191,6 @@ Per ADD (R3), R1, dove il primo operando è memoria[R3], con istruzione di 4 byt
 
 Il wait allinea l'accesso a memoria; Y conserva R1 mentre il bus preleva l'altro operando. Il risultato viene prima registrato in Z, poi in R1.
 
-![[asdi-l14-7-controllo-p14.jpg]]
-
 #### Separare le due letture e gli usi di Z · [[7-Controllo cablato e microprogrammato.pdf#page=13|p. 13]]–[[7-Controllo cablato e microprogrammato.pdf#page=14|14]]
 
 Nelle fasi 1–4 l'indirizzo viene da PC. Mentre la memoria cerca l'istruzione, Z conserva PC + 4 e lo trasferisce a PC. Al termine dell'attesa MDR contiene l'istruzione, che passa in IR. Nelle fasi 5–7 l'indirizzo viene invece da R3. Durante questa seconda attesa si salva R1 in Y. MDR ora contiene un operando. Nelle fasi 8–9 Z conserva la somma Y + MDR, che passa in R1. I due impieghi di Z sono separati dal completamento del fetch.
@@ -3049,7 +3205,7 @@ Il microPC seleziona CW; un generatore indirizza l'inizio della micro-routine se
 - Per ridurre duplicazioni nella Control Store, condividere microfasi comuni (fetch, indirizzamento), oppure includere il next address nella CW.
 - Bit-ORing: microistruzione a x60=01100000 e altra a x64=01100100 differiscono per un bit; arrivando da x5C alla successiva x60 si può cambiare soltanto il bit di peso 4 con OR se l'indirizzamento è indiretto. La logica di salto resta piccola.
 
-![[asdi-l14-7-controllo-p15.jpg]]
+![[asdi-l14-7-controllo-p15-fig1.png]]
 
 #### Calcolare il prossimo microindirizzo · [[7-Controllo cablato e microprogrammato.pdf#page=16|p. 16]]–[[7-Controllo cablato e microprogrammato.pdf#page=18|18]]
 
@@ -3076,7 +3232,28 @@ Memoria: constant pool con base CPP, non sovrascritta; local variable frame (LV 
 
 Esempio a1=a2+a3: ILOAD a2, ILOAD a3 mettono due operandi sullo stack, IADD li rimuove e deposita la somma, ISTORE a1 estrae il risultato nella variabile. BIPUSH carica immediato, LDC_W da pool; operazioni IADD/ISUB/IAND/IOR; GOTO e salti condizionati IFEQ/IFLT/IF_ICMPEQ; SWAP/DUP/POP; INVOKEVIRTUAL/IRETURN. Nessuna I/O nel set illustrato.
 
-![[asdi-l15-8-il-p6.jpg]]
+| Opcode esadecimale | Istruzione e operandi | Effetto |
+|---|---|---|
+| 10 | BIPUSH byte | Inserisce il byte in pila |
+| 59 | DUP | Duplica la cima |
+| A7 | GOTO offset | Salta senza condizione |
+| 60 | IADD | Sostituisce due parole con la somma |
+| 7E | IAND | Calcola AND delle due parole |
+| 99 | IFEQ offset | Estrae e salta se zero |
+| 9B | IFLT offset | Estrae e salta se negativo |
+| 9F | IF_ICMPEQ offset | Estrae due parole e salta se uguali |
+| 84 | IINC varnum const | Aggiunge una costante alla variabile locale |
+| 15 | ILOAD varnum | Inserisce la variabile locale in pila |
+| B6 | INVOKEVIRTUAL disp | Invoca un metodo |
+| 80 | IOR | Calcola OR delle due parole |
+| AC | IRETURN | Ritorna con un intero |
+| 36 | ISTORE varnum | Estrae e salva nella variabile locale |
+| 64 | ISUB | Sottrae la cima dalla parola sottostante |
+| 13 | LDC_W index | Inserisce una costante del pool |
+| 00 | NOP | Nessuna operazione |
+| 57 | POP | Elimina la cima |
+| 5F | SWAP | Scambia le due parole superiori |
+| C4 | WIDE | Estende l’indice successivo a 16 bit |
 
 #### La pila durante a1 = a2 + a3 · [[8-Il livello microarchitetturale - MIC1.pdf#page=3|p. 3]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=6|6]]
 
@@ -3096,7 +3273,7 @@ La tabella ISA include anche NOP (0x00), IINC (0x84), che incrementa una variabi
 
 > ⚠️ Contraddizione: il testo introduttivo indica al più un operando esplicito. La stessa tabella riporta IINC con due campi, varnum e const. Vanno distinti i campi dell'istruzione dagli operandi impliciti prelevati dalla pila.
 
-![[asdi-l15-8-il-p5.jpg]]
+![[asdi-l15-8-il-p5-fig1.png]]
 
 ### Invocazione e ritorno di un metodo · [[8-Il livello microarchitetturale - MIC1.pdf#page=7|p. 7]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=10|10]]
 
@@ -3105,11 +3282,11 @@ Il chiamante pone OBJREF e parametri sullo stack; INVOKEVIRTUAL ha come operando
 La sequenza descritta nelle slide: trova l'indirizzo del metodo, identifica OBJREF e la base del nuovo LV dai parametri, calcola l'indirizzo per salvare il PC del chiamante (link pointer), memorizza quel puntatore al posto di OBJREF, salva vecchio PC e LV e inizializza PC alla prima istruzione utile.
 IRETURN: legge link pointer da LV, recupera PC e LV salvati, trasferisce il valore in cima allo stack nella posizione di OBJREF, pone SP lì e ripristina i registri del chiamante. Il frame del chiamato è logicamente rimosso.
 
-![[asdi-l15-8-il-p7.jpg]]
+![[asdi-l15-8-il-p9-fig1.png]]
 
-![[asdi-l15-8-il-p9.jpg]]
+![[asdi-l15-8-il-p9-fig2.png]]
 
-![[asdi-l15-8-il-p10.jpg]]
+![[asdi-l15-8-il-p10-fig1.png]]
 
 #### Verifica degli indirizzi nella figura di INVOKEVIRTUAL · [[8-Il livello microarchitetturale - MIC1.pdf#page=7|p. 7]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=10|10]]
 
@@ -3121,8 +3298,6 @@ Chiamando L la base del nuovo frame e d la dimensione indicata per la sua area l
 
 Al ritorno occorre leggere il puntatore prima di sovrascriverlo con il risultato. IRETURN recupera i due valori salvati, lascia la parola restituita in L e porta SP su L. Il chiamante ritrova così un unico valore al posto di OBJREF e dei tre parametri.
 
-![[asdi-l15-8-il-p8.jpg]]
-
 ### Datapath, ALU e porte memoria · [[8-Il livello microarchitetturale - MIC1.pdf#page=11|p. 11]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=14|14]]
 
 Al MIC-1 appartengono ALU e registri a 32 bit. Il bus B seleziona un registro sorgente, H è l'altro operando dell'ALU, bus C trasporta il risultato verso una o più destinazioni. F0/F1 selezionano operazione, ENA/ENB abilitano ingressi, INVA inverte H, INC incrementa; N e Z segnalano negativo/nullo. Per operazioni a due sorgenti, caricare prima il primo valore in H, poi leggere il secondo su B. Shifter SLL8: shift logico sinistro di 8; SRA1 aritmetico destro di 1 conservando il segno.
@@ -3130,9 +3305,13 @@ Al MIC-1 appartengono ALU e registri a 32 bit. Il bus B seleziona un registro so
 Registri: CPP,LV,SP per memoria; PC istruzioni; MAR indirizzo dati, MDR word; TOS cima stack, OPC temporaneo, MBR byte istruzione. MAR non scrive su B, MBR non viene caricato da C.
 Due porte memoria: word-port MAR/MDR a 32 bit e byte-port PC/MBR a 8 bit. MAR viene tradotto in byte address spostando due posizioni (4 byte/word); MBR può essere esteso con o senza segno su B.
 
-![[asdi-l15-8-il-p12.jpg]]
+![[asdi-l15-8-il-p12-fig1.png]]
 
-![[asdi-l15-8-il-p14.jpg]]
+![[asdi-l15-8-il-p12-fig2.png]]
+
+![[asdi-l15-8-il-p14-fig1.png]]
+
+![[asdi-l15-8-il-p14-fig2.png]]
 
 #### Come leggere la tabella dei sei comandi ALU · [[8-Il livello microarchitetturale - MIC1.pdf#page=11|p. 11]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=14|14]]
 
@@ -3164,11 +3343,11 @@ MPC_{\mathrm{msb}}=Addr_{\mathrm{msb}}\lor(Z\land JAMZ)\lor(N\land JAMN).
 $$
 Qui le operazioni sono booleane. Consente salto condizionato verso il corrispondente indirizzo nell'altra metà della control store. Il diagramma completo connette MIR, decodifica, ALU e logica dei salti.
 
-![[asdi-l15-8-il-p16.jpg]]
+![[asdi-l15-8-il-p16-fig1.png]]
 
-![[asdi-l15-8-il-p17.jpg]]
+![[asdi-l15-8-il-p16-fig2.png]]
 
-![[asdi-l15-8-il-p18.jpg]]
+![[asdi-l15-8-il-p18-fig1.png]]
 
 #### Decodifica della parola e scelta della prossima microroutine · [[8-Il livello microarchitetturale - MIC1.pdf#page=15|p. 15]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=18|18]]
 
@@ -3211,11 +3390,17 @@ IADD3  MDR=TOS=MDR+H; Write; goto MAIN1
 2. Durante l'attesa, H conserva x prelevato da TOS. A fine ciclo MDR riceve y.
 3. La ALU somma MDR e H. TOS e MDR ricevono y+x, la scrittura aggiorna la parola indirizzata da MAR e il controllo torna a MAIN1. La pila ha perso una posizione e TOS è di nuovo coerente con la memoria.
 
-![[asdi-l15-8-il-p19.jpg]]
+![[asdi-l15-8-il-p19-fig1.png]]
 
-![[asdi-l15-8-il-p21.jpg]]
+Con SOURCE sul bus B e H sull’altro ingresso, le espressioni ammesse per DEST nella tabella MAL di p. 21 sono le seguenti.
 
-![[asdi-l15-8-il-p22.jpg]]
+| Famiglia | Espressioni |
+|---|---|
+| Trasferimento e complemento bit a bit | H, SOURCE, NOT H, NOT SOURCE |
+| Somma | H + SOURCE, H + SOURCE + 1, H + 1, SOURCE + 1 |
+| Differenza e negazione aritmetica | SOURCE − H, SOURCE − 1, −H |
+| Logica | H AND SOURCE, H OR SOURCE |
+| Costante | 0, 1, −1 |
 
 #### Controllare la legalità di una riga MAL · [[8-Il livello microarchitetturale - MIC1.pdf#page=19|p. 19]]–[[8-Il livello microarchitetturale - MIC1.pdf#page=22|22]]
 
@@ -3242,16 +3427,24 @@ Nel primo ciclo B porta SP, la ALU lo trasferisce e C carica H. Nel secondo B po
 Per far comunicare molte CPU e memorie si desidera latenza limitata al crescere dei nodi, scalabilità e modularità. Un bus condiviso è semplice ma conteso. Una crossbar N×M dispone uno switch per ciascuna coppia input/output: non bloccante per destinazioni diverse ma i conflitti sulla stessa destinazione vanno arbitrati. Costo indicativo NM switch; un guasto nello switch dedicato interrompe quella coppia.
 Dal punto di vista funzionale, mux e demux indirizzano un ingresso verso un'uscita in uno stadio. Per connessioni simultanee serve duplicazione o crossbar. Multistadio: molti switch 2×2 economici collegati in stadi successivi; occorre scegliere topologia e algoritmo di instradamento.
 
-![[asdi-l16-8-reti-p4.jpg]]
+![[asdi-l16-8-reti-p4-fig1.png]]
 
 ### Omega network e perfect shuffle · [[8-Reti di interconnessione e Omega network.pdf#page=6|p. 6]]–[[8-Reti di interconnessione e Omega network.pdf#page=8|8]]
 
 Una Omega N×N, N potenza di due, ha $\log_2N$ stadi di N/2 switch. Il perfect shuffle interlaccia le due metà degli ingressi: per N=8 si ottiene la sequenza 0,4,1,5,2,6,3,7. In termini binari è una rotazione ciclica della posizione. Dopo log2N shuffle la permutazione torna quella iniziale. Esiste un unico percorso tra una coppia sorgente/destinazione.
 Per N=8: 3 stadi e 4 switch/stadio=12 switch, contro 64 connessioni elementari della crossbar. Lo switch completo può assumere quattro modi (passante, incrociato, due broadcast); le slide adottano per semplicità mux-demux.
 
-![[asdi-l16-8-reti-p7.jpg]]
+| Stadio | Prima metà | Seconda metà | Coppie in ordine |
+|---|---|---|---|
+| I | 0 1 2 3 | 4 5 6 7 | 0–4, 1–5, 2–6, 3–7 |
+| II | 0 4 1 5 | 2 6 3 7 | 0–2, 4–6, 1–3, 5–7 |
+| III | 0 2 4 6 | 1 3 5 7 | 0–1, 2–3, 4–5, 6–7 |
 
-![[asdi-l16-8-reti-p8.jpg]]
+Leggendo le coppie del terzo stadio si ritrova l’ordine iniziale.
+
+![[asdi-l16-8-reti-p8-fig1.png]]
+
+![[asdi-l16-8-reti-p8-fig2.png]]
 
 ### Instradamento per bit di destinazione e conflitti · [[8-Reti di interconnessione e Omega network.pdf#page=9|p. 9]]–[[8-Reti di interconnessione e Omega network.pdf#page=13|13]]
 
@@ -3262,13 +3455,13 @@ Ad ogni stadio si legge il bit successivo della destinazione da MSB a LSB: 0 usc
 
 **Configurazione per 3 → 1.** Scrivi sorgente 011 e destinazione 001 una sotto l'altra. In ogni stadio il mux seleziona il ramo d'ingresso dal bit di sorgente e il demux il ramo d'uscita dal bit di destinazione. Da sinistra le coppie sono (0,0), (1,0), (1,1). Nello switch centrale evidenziato si entra quindi dal ramo inferiore e si esce dal superiore. L'ultimo stadio porta all'uscita 1.
 
-![[asdi-l16-8-reti-p9.jpg]]
+![[asdi-l16-8-reti-p9-fig1.png]]
 
-![[asdi-l16-8-reti-p11.jpg]]
+![[asdi-l16-8-reti-p11-fig1.png]]
 
-![[asdi-l16-8-reti-p12.jpg]]
+![[asdi-l16-8-reti-p12-fig1.png]]
 
-![[asdi-l16-8-reti-p13.jpg]]
+![[asdi-l16-8-reti-p13-fig1.png]]
 
 ### Trasmissione pacchetti e wormhole · [[8-Reti di interconnessione e Omega network.pdf#page=14|p. 14]]–[[8-Reti di interconnessione e Omega network.pdf#page=15|15]]
 
@@ -3299,11 +3492,13 @@ Una **LUT** memorizza in SRAM la tabella di verità. Sei ingressi indirizzano $2
 
 **Mux 16 a 1.** Dividi i sedici dati in quattro gruppi da quattro. Ogni LUT usa quattro ingressi per i dati e due per la selezione interna. F7AMUX e F7BMUX scelgono fra coppie di risultati con il terzo bit di selezione. F8MUX usa il quarto per scegliere fra i due superstiti. Si passa da 16 dati a 4, poi a 2 e infine a 1. Con ingressi comuni gli stessi livelli estendono le funzioni da sei a sette e otto variabili.
 
-![[asdi-l17-overview-p7.jpg]]
+![[asdi-l17-overview-p7-fig1.png]]
 
-![[asdi-l17-overview-p9.jpg]]
+![[asdi-l17-overview-p7-fig2.png]]
 
-![[asdi-l17-overview-p10.jpg]]
+![[asdi-l17-overview-p9-fig1.png]]
+
+![[asdi-l17-overview-p10-fig1.png]]
 
 ### RAM distribuita, registri a scorrimento e BRAM · [[Overview FPGA_Xilinx.pdf#page=11|p. 11]]–[[Overview FPGA_Xilinx.pdf#page=13|13]]
 
@@ -3311,7 +3506,29 @@ Nella **SLICEM** la LUT può funzionare da RAM distribuita. Ad esempio 64 parole
 
 La **block RAM** è dedicata. Le slide indicano da 5 a 1880 blocchi da 36 Kb nella serie 7, con due porte indipendenti anche di larghezza diversa. Le organizzazioni elencate vanno da 32K × 1, 16K × 2 e 8K × 4 a 4K × 9, 2K × 18, 1K × 36 e 512 × 72. Per esempio $512 \times 72 = 36864$ bit, cioè $36 \times 1024$. Le varianti a 8, 16, 32 o 64 bit escludono i bit di parità. Nella tabella Artix-7 si legge una colonna per dispositivo, confrontando separatamente logica, memoria e DSP.
 
-![[asdi-l17-overview-p13.jpg]]
+**Risorse Artix-7 a confronto (p. 13).** Le due colonne BRAM indicano configurazioni alternative della stessa memoria. Ogni dispositivo elencato ha un blocco PCIe e uno XADC.
+
+| Dispositivo | Celle logiche | Slice | RAM distribuita (Kb) | DSP48E1 | BRAM 18/36 Kb | Totale BRAM (Kb) |
+|---|---|---|---|---|---|---|
+| XC7A12T | 12800 | 2000 | 171 | 40 | 40/20 | 720 |
+| XC7A15T | 16640 | 2600 | 200 | 45 | 50/25 | 900 |
+| XC7A25T | 23360 | 3650 | 313 | 80 | 90/45 | 1620 |
+| XC7A35T | 33280 | 5200 | 400 | 90 | 100/50 | 1800 |
+| XC7A50T | 52160 | 8150 | 600 | 120 | 150/75 | 2700 |
+| XC7A75T | 75520 | 11800 | 892 | 180 | 210/105 | 3780 |
+| XC7A100T | 101440 | 15850 | 1188 | 240 | 270/135 | 4860 |
+| XC7A200T | 215360 | 33650 | 2888 | 740 | 730/365 | 13140 |
+
+| Dispositivo | CMT | GTP | Banchi I/O | I/O utente massimi |
+|---|---|---|---|---|
+| XC7A12T | 3 | 2 | 3 | 150 |
+| XC7A15T | 5 | 4 | 5 | 250 |
+| XC7A25T | 3 | 4 | 3 | 150 |
+| XC7A35T | 5 | 4 | 5 | 250 |
+| XC7A50T | 5 | 4 | 5 | 250 |
+| XC7A75T | 6 | 8 | 6 | 300 |
+| XC7A100T | 6 | 8 | 6 | 300 |
+| XC7A200T | 10 | 16 | 10 | 500 |
 
 ### Clock, routing e configurazione della scheda · [[Overview FPGA_Xilinx.pdf#page=14|p. 14]]–[[Overview FPGA_Xilinx.pdf#page=17|17]]
 
@@ -3321,7 +3538,13 @@ Per i dati, le matrici collegano CLB, DSP, RAM e IOB a segmenti orizzontali e ve
 
 La FPGA può leggere una memoria non volatile oppure ricevere i dati da processore, DSP o PC, per via seriale o parallela. JTAG sfrutta la catena di boundary scan. I multiplexer selezionano gli ingressi normali durante il funzionamento e quelli seriali durante il test, concatenando i flip-flop come un registro a scorrimento. Le fotografie finali mostrano le schede che ospitano il dispositivo.
 
-![[asdi-l17-overview-p17.jpg]]
+![[asdi-l17-overview-p17-fig1.png]]
+
+![[asdi-l17-overview-p17-fig2.png]]
+
+![[asdi-l17-overview-p17-fig3.png]]
+
+![[asdi-l17-overview-p17-fig4.png]]
 
 *Approfondimenti nel wiki: [[risorse-artix]], [[slice-lut]], [[memoria-fpga]], [[clock-configurazione]]*
 
@@ -3338,7 +3561,7 @@ Per sintetizzare su Artix-7 il corso usa AMD Vivado, con Documentation Navigator
 2. Descrivi come cambiano i dati tra registri attraverso porte, mux, addizionatori e moltiplicatori. I Language Template propongono costrutti adatti alla sintesi anche per memorie e registri.
 3. In **RTL Analysis** esplora la rete logica. Nello schema RTL segui operandi, selezioni e destinazione dei risultati prima della mappatura sulla tecnologia.
 
-![[asdi-l18-vivado-p3.jpg]]
+![[asdi-l18-vivado-p3-fig1.png]]
 
 ### Sintesi e vincoli XDC · [[VIVADO_System-level design flow.pdf#page=5|p. 5]]–[[VIVADO_System-level design flow.pdf#page=6|6]]
 
@@ -3346,7 +3569,7 @@ La sintesi riceve RTL e file **XDC**. I vincoli fisici assegnano pin, posizioni 
 
 Il risultato è una **netlist**. Nel technology schematic cerca le LUT, la logica di riporto e gli IOB che realizzano le operazioni viste nello schema RTL. I report stimano area (percentuale di risorse utilizzate), ritardo e potenza. I collegamenti fisici devono ancora essere definiti.
 
-![[asdi-l18-vivado-p5.jpg]]
+![[asdi-l18-vivado-p5-fig1.png]]
 
 ### Implementazione e programmazione · [[VIVADO_System-level design flow.pdf#page=7|p. 7]]
 
@@ -3372,7 +3595,7 @@ I vincoli guidano sintesi e implementazione. Alcuni, come il fanout massimo, si 
 - **Virtuale.** Senza una sorgente fisica associata, `create_clock` fornisce un riferimento per modellare ad esempio un dispositivo esterno.
 - **Generato.** Deriva da un master clock. Un MMCM o PLL può dividere o moltiplicare la frequenza, cambiare fase o duty cycle oppure invertire il segnale.
 
-![[asdi-l19-vivado-p4.jpg]]
+![[asdi-l19-vivado-p4-fig1.png]]
 
 ### Periodo e ritardi di ingresso e uscita · [[VIVADO_Timing analysis.pdf#page=6|p. 6]]–[[VIVADO_Timing analysis.pdf#page=7|7]]
 
@@ -3387,7 +3610,7 @@ La prima riga seleziona la porta e le assegna pin E3 e standard elettrico LVCMOS
 
 Il periodo vincola i percorsi tra elementi sincroni dello stesso dominio. Per ADATA → D di FLOP1 e BUS → D di FLOP4, `set_input_delay` contabilizza il tempo già consumato a monte. Rimane solo il resto del periodo per il percorso interno. Per CDATA → OUT2, `set_output_delay` riserva tempo al dispositivo a valle.
 
-![[asdi-l19-vivado-p7.jpg]]
+![[asdi-l19-vivado-p7-fig1.png]]
 
 ### Setup e hold tra FF1 e FF2 · [[VIVADO_Timing analysis.pdf#page=8|p. 8]]
 
@@ -3399,7 +3622,9 @@ Il periodo vincola i percorsi tra elementi sincroni dello stesso dominio. Per AD
 
 **Hold, percorso più veloce.** Ora conta lo stesso fronte. Il vecchio dato deve restare stabile dopo il campionamento. Se il nuovo dato attraversa troppo rapidamente FF1 e la logica può sovrascriverlo. Perciò Vivado verifica i ritardi minimi per hold e massimi per setup. I 2 ns calcolati sopra misurano il solo margine di setup.
 
-![[asdi-l19-vivado-p8.jpg]]
+![[asdi-l19-vivado-p8-fig1.png]]
+
+![[asdi-l19-vivado-p8-fig2.png]]
 
 ### Report Timing Summary e frequenza massima · [[VIVADO_Timing analysis.pdf#page=9|p. 9]]–[[VIVADO_Timing analysis.pdf#page=11|11]]
 
@@ -3409,7 +3634,15 @@ Controlla separatamente setup (MAX), hold (MIN) e larghezza degli impulsi richie
 
 Aumenta progressivamente la frequenza e ripeti l'analisi fino alla comparsa di una violazione. Nel caso intra-clock, dal peggior slack di setup WNS si stima $T_{min}=T-\mathrm{WNS}$, quindi $f_{max} = 1/T_{min}$. Sottrarre un valore negativo allunga il periodo necessario. Con i valori del percorso precedente, se fosse il peggiore, si ritroverebbe $10-2=8$ ns.
 
-![[asdi-l19-vivado-p10.jpg]]
+**Lettura del Design Timing Summary di p. 10.**
+
+| Controllo | Margine peggiore | Somma dei margini negativi | Estremi in violazione / verificati |
+|---|---|---|---|
+| Setup | WNS 0,066 ns | TNS 0,000 ns | 0 / 46285 |
+| Hold | WHS 0,028 ns | THS 0,000 ns | 0 / 46285 |
+| Larghezza impulsi | WPWS 3,000 ns | TPWS 0,000 ns | 0 / 15989 |
+
+Tutti i vincoli indicati sono rispettati. Il margine più piccolo riguarda l’hold. Per stimare il periodo minimo si usa invece il margine di setup.
 
 ### Misura di un circuito combinatorio · [[VIVADO_Timing analysis.pdf#page=12|p. 12]]–[[VIVADO_Timing analysis.pdf#page=14|14]]
 
@@ -3421,6 +3654,6 @@ Il sommatore originale riceve A, B e cin e restituisce sum e cout. Manca una cop
 
 Si ottiene così un percorso temporizzabile da R_in a R_out che il tool può ottimizzare in base al periodo richiesto. Per isolare il contributo combinatorio occorre distinguere nel percorso anche i tempi dei registri.
 
-![[asdi-l19-vivado-p14.jpg]]
+![[asdi-l19-vivado-p14-fig1.png]]
 
 *Approfondimenti nel wiki: [[domini-clock]], [[clock-xdc]], [[setup-hold]], [[report-timing]], [[timing-adder]]*

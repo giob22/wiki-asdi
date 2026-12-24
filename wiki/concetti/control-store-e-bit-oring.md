@@ -19,7 +19,7 @@ Il microPC seleziona CW; un generatore indirizza l'inizio della micro-routine se
 - Per ridurre duplicazioni nella Control Store, condividere microfasi comuni (fetch, indirizzamento), oppure includere il next address nella CW.
 - Bit-ORing: microistruzione a x60=01100000 e altra a x64=01100100 differiscono per un bit; arrivando da x5C alla successiva x60 si può cambiare soltanto il bit di peso 4 con OR se l'indirizzamento è indiretto. La logica di salto resta piccola.
 
-![[asdi-l14-7-controllo-p15.jpg]]
+![[asdi-l14-7-controllo-p15-fig1.png]]
 
 ### Calcolare il prossimo microindirizzo · [[7-Controllo cablato e microprogrammato.pdf#page=16|p. 16]]–[[7-Controllo cablato e microprogrammato.pdf#page=18|18]]
 

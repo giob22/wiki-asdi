@@ -16,9 +16,17 @@ Determinare il numero di stadi e gli accoppiamenti.
 Una Omega N×N, N potenza di due, ha $\log_2N$ stadi di N/2 switch. Il perfect shuffle interlaccia le due metà degli ingressi: per N=8 si ottiene la sequenza 0,4,1,5,2,6,3,7. In termini binari è una rotazione ciclica della posizione. Dopo log2N shuffle la permutazione torna quella iniziale. Esiste un unico percorso tra una coppia sorgente/destinazione.
 Per N=8: 3 stadi e 4 switch/stadio=12 switch, contro 64 connessioni elementari della crossbar. Lo switch completo può assumere quattro modi (passante, incrociato, due broadcast); le slide adottano per semplicità mux-demux.
 
-![[asdi-l16-8-reti-p7.jpg]]
+| Stadio | Prima metà | Seconda metà | Coppie in ordine |
+|---|---|---|---|
+| I | 0 1 2 3 | 4 5 6 7 | 0–4, 1–5, 2–6, 3–7 |
+| II | 0 4 1 5 | 2 6 3 7 | 0–2, 4–6, 1–3, 5–7 |
+| III | 0 2 4 6 | 1 3 5 7 | 0–1, 2–3, 4–5, 6–7 |
 
-![[asdi-l16-8-reti-p8.jpg]]
+Leggendo le coppie del terzo stadio si ritrova l’ordine iniziale.
+
+![[asdi-l16-8-reti-p8-fig1.png]]
+
+![[asdi-l16-8-reti-p8-fig2.png]]
 
 ## Perché importa
 

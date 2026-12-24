@@ -18,7 +18,7 @@ Spiegare differenza fra consenso alla richiesta e completamento dell'operazione.
 - RX completo: A manda REQ; B conferma ACK; prepara dato sul bus e invia strobe che ne valida la consegna.
 - Nell'esempio semisincrono B può chiedere ad A di aspettare (wait) anche se condividono il clock. Un messaggio non obbliga un filo fisico distinto.
 
-![[asdi-l12-6-protocolli-p6.jpg]]
+![[asdi-l12-6-protocolli-p6-fig1.png]]
 
 ## Perché importa
 

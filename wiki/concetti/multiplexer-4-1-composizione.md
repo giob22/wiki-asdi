@@ -28,7 +28,7 @@ $$
 
 Progetto modulare: due mux 2:1 pilotati da $a_0$ selezionano rispettivamente nelle coppie (A0,A1) e (A2,A3). Un terzo mux sceglie fra le due uscite con $a_1$. Esempio: selezione 10 → primo stadio A0 e A2, secondo stadio sceglie A2. Lo schema è equivalente alla forma SOP, ma riusa tre blocchi esistenti.
 
-![[asdi-l7-2-macchine-p6.jpg]]
+![[asdi-l7-2-macchine-p6-fig1.png]]
 
 ## Perché importa
 

@@ -19,7 +19,7 @@ I vincoli guidano sintesi e implementazione. Alcuni, come il fanout massimo, si 
 - **Virtuale.** Senza una sorgente fisica associata, `create_clock` fornisce un riferimento per modellare ad esempio un dispositivo esterno.
 - **Generato.** Deriva da un master clock. Un MMCM o PLL può dividere o moltiplicare la frequenza, cambiare fase o duty cycle oppure invertire il segnale.
 
-![[asdi-l19-vivado-p4.jpg]]
+![[asdi-l19-vivado-p4-fig1.png]]
 
 ## Perché importa
 

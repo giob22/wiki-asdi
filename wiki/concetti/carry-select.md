@@ -21,7 +21,7 @@ T=M T_{FA}+(P-1)T_{MUX}
 $$
 Per P=3,M=4 si ha $4T_{FA}+2T_{MUX}$; costo maggiore del RCA perché i blocchi successivi sono duplicati.
 
-![[asdi-l10-5-macchine-p27.jpg]]
+![[asdi-l10-5-macchine-p27-fig1.png]]
 
 ### Costo della scelta anticipata · [[5-Macchine aritmetiche_6CFU_v2.pdf#page=27|p. 27]]–[[5-Macchine aritmetiche_6CFU_v2.pdf#page=28|28]]
 

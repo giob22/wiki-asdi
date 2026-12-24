@@ -19,7 +19,13 @@ Per i dati, le matrici collegano CLB, DSP, RAM e IOB a segmenti orizzontali e ve
 
 La FPGA può leggere una memoria non volatile oppure ricevere i dati da processore, DSP o PC, per via seriale o parallela. JTAG sfrutta la catena di boundary scan. I multiplexer selezionano gli ingressi normali durante il funzionamento e quelli seriali durante il test, concatenando i flip-flop come un registro a scorrimento. Le fotografie finali mostrano le schede che ospitano il dispositivo.
 
-![[asdi-l17-overview-p17.jpg]]
+![[asdi-l17-overview-p17-fig1.png]]
+
+![[asdi-l17-overview-p17-fig2.png]]
+
+![[asdi-l17-overview-p17-fig3.png]]
+
+![[asdi-l17-overview-p17-fig4.png]]
 
 ## Perché importa
 
